@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>우리 가족 도쿄 여행 가이드북 (2026.12.31 ~ 2027.01.03)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans KR', sans-serif; background-color: #f4f1ea; color: #1e293b; -webkit-tap-highlight-color: transparent; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="flex justify-center min-h-screen">
+  <div class="w-full max-w-[480px] bg-[#faf8f5] min-h-screen shadow-xl relative pb-24 flex flex-col">
+
+    <!-- 상단 헤더 -->
+    <header class="sticky top-0 z-30 bg-[#1e3a5f] text-white px-5 pt-5 pb-4 rounded-b-2xl shadow-md">
+      <div class="flex justify-between items-center">
+        <div>
+          <p class="text-xs text-blue-200 font-medium tracking-wide">2026.12.31(목) - 2027.01.03(일)</p>
+          <h1 class="text-xl font-bold mt-0.5">✈️ 우리 가족 도쿄 여행</h1>
+        </div>
+        <button onclick="openModal('infoModal'); loadTokyoWeather();" class="bg-white/15 hover:bg-white/25 text-xs px-3 py-1.5 rounded-full font-medium transition">
+          여행 정보
+        </button>
+      </div>
+      <!-- 날짜 선택 탭 -->
+      <div id="dayTabs" class="flex gap-2 mt-4 overflow-x-auto no-scrollbar">
+        <button onclick="switchDay(1)" id="tab-1" class="day-tab flex-1 py-2 px-3 rounded-xl text-xs font-medium bg-white/10 text-blue-100 whitespace-nowrap transition">Day 1 · 12/31</button>
+        <button onclick="switchDay(2)" id="tab-2" class="day-tab flex-1 py-2 px-3 rounded-xl text-xs font-medium bg-white/10 text-blue-100 whitespace-nowrap transition">Day 2 · 1/1</button>
+        <button onclick="switchDay(3)" id="tab-3" class="day-tab flex-1 py-2 px-3 rounded-xl text-xs font-medium bg-white/10 text-blue-100 whitespace-nowrap transition">Day 3 · 1/2</button>
+        <button onclick="switchDay(4)" id="tab-4" class="day-tab flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-[#e07a5f] text-white shadow-sm whitespace-nowrap transition">Day 4 · 1/3</button>
+      </div>
+    </header>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main class="px-4 pt-5 flex-1">
+      <div id="scheduleContainer"></div>
+    </main>
+
+    <!-- 하단 고정 네비게이션 (5개 탭) -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white border-t border-stone-200 px-1 py-2 flex justify-around items-center z-30 shadow-lg">
+      <button onclick="closeAllModals()" class="flex flex-col items-center text-[#1e3a5f] text-[10px] font-bold flex-1">
+        <span class="text-lg">🗓️</span>
+        <span class="mt-0.5">일정표</span>
+      </button>
+      <button onclick="openModal('foodModal')" class="flex flex-col items-center text-stone-500 text-[10px] font-medium flex-1">
+        <span class="text-lg">🍜</span>
+        <span class="mt-0.5">도쿄돔 맛집</span>
+      </button>
+      <button onclick="openModal('ikebukuroModal')" class="flex flex-col items-center text-stone-500 text-[10px] font-medium flex-1">
+        <span class="text-lg">🛍️</span>
+        <span class="mt-0.5">이케부쿠로 쇼핑</span>
+      </button>
+      <button onclick="openModal('checklistModal')" class="flex flex-col items-center text-stone-500 text-[10px] font-medium flex-1">
+        <span class="text-lg">✅</span>
+        <span class="mt-0.5">체크리스트</span>
+      </button>
+      <button onclick="openModal('vjwModal')" class="flex flex-col items-center text-stone-500 text-[10px] font-medium flex-1">
+        <span class="text-lg">🛂</span>
+        <span class="mt-0.5">입국 준비</span>
+      </button>
+    </nav>
+
+    <!-- 모달: 여행 정보 (실시간 날씨/항공/숙소/교통/투어) -->
+    <div id="infoModal" class="hidden fixed inset-0 z-40 bg-black/50 flex items-end justify-center">
+      <div class="bg-white w-full max-w-[480px] rounded-t-3xl p-5 max-h-[85vh] overflow-y-auto">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-lg font-bold text-[#1e3a5f]">📋 여행 기본 정보</h2>
+          <button onclick="closeAllModals()" class="text-stone-400 text-2xl leading-none">&times;</button>
+        </div>
+        <div class="space-y-4 text-sm">
+          <!-- 실시간 도쿄 날씨 위젯 -->
+          <div class="bg-blue-50/70 p-3.5 rounded-2xl border border-blue-100">
+            <div class="flex justify-between items-center mb-2">
+              <h3 class="font-bold text-[#1e3a5f]">🌤️ 도쿄 실시간 & 여행 기간 날씨</h3>
+              <button onclick="loadTokyoWeather(true)" class="text-[11px] bg-white border border-blue-200 text-[#1e3a5f] px-2 py-0.5 rounded-lg font-medium">새로고침</button>
+            </div>
+            <div id="weatherCurrent" class="text-xs text-stone-700 mb-2">날씨 정보를 불러오는 중...</div>
+            <div id="weatherDaily" class="grid grid-cols-4 gap-1.5 text-center"></div>
+            <p class="text-[10px] text-stone-400 mt-2">※ 데이터 제공: Open-Meteo (실시간 예보 기준)</p>
+          </div>
+
+          <div class="bg-stone-50 p-3.5 rounded-2xl border border-stone-200">
+            <h3 class="font-bold text-[#e07a5f] mb-2">✈️ 항공편 (진에어)</h3>
+            <p class="mb-1"><span class="font-semibold">가는 편 (12/31):</span> LJ235 · 인천 T2 08:05 → 나리타 T1 10:45</p>
+            <p><span class="font-semibold">오는 편 (1/3):</span> LJ264 · 나리타 T1 18:55 → 인천 T2 21:40</p>
+          </div>
+          <div class="bg-stone-50 p-3.5 rounded-2xl border border-stone-200">
+            <h3 class="font-bold text-[#e07a5f] mb-2">🏨 숙소 (3박 / 4인)</h3>
+            <p class="font-semibold">Neighbors Hotel Tokyo Otsuka</p>
+            <p class="text-stone-600 text-xs mt-1">도쿄도 도시마구 미나미오츠카 3-38-5 (오츠카역 남쪽 출구 도보 3분)</p>
+            <div class="flex gap-2 mt-2.5">
+              <button onclick="copyText('Neighbors Hotel Tokyo Otsuka, 3-38-5 Minamiotsuka, Toshima City, Tokyo')" class="flex-1 bg-[#1e3a5f] text-white text-xs py-2 rounded-xl font-medium">영문 주소 복사</button>
+              <a href="https://www.google.com/maps/search/?api=1&query=Neighbors+Hotel+Tokyo+Otsuka" target="_blank" class="flex-1 bg-stone-200 text-stone-800 text-xs py-2 rounded-xl font-medium text-center">지도 보기</a>
+            </div>
+          </div>
+          <div class="bg-stone-50 p-3.5 rounded-2xl border border-stone-200">
+            <h3 class="font-bold text-[#e07a5f] mb-2">🗻 후지산 투어 예약 (1/1)</h3>
+            <p class="text-xs text-stone-600 mt-1">07:30 출발 · 18:00 복귀 (교통 및 기상 상황에 따라 변동)</p>
+          </div>
+          <div class="bg-stone-50 p-3.5 rounded-2xl border border-stone-200">
+            <h3 class="font-bold text-[#e07a5f] mb-2">🚆 공항 교통</h3>
+            <p>게이세이 스카이라이너 왕복 4명 예약 완료</p>
+            <p class="text-xs text-stone-600 mt-1">결제 US$72.52 · 귀국편은 닛포리에서 약 15:40 출발 예정</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 모달: 도쿄돔시티 추천 식당 -->
+    <div id="foodModal" class="hidden fixed inset-0 z-40 bg-black/50 flex items-end justify-center">
+      <div class="bg-white w-full max-w-[480px] rounded-t-3xl p-5 max-h-[85vh] overflow-y-auto">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-lg font-bold text-[#1e3a5f]">🍜 도쿄돔시티 식사 추천</h2>
+          <button onclick="closeAllModals()" class="text-stone-400 text-2xl leading-none">&times;</button>
+        </div>
+        <p class="text-xs text-stone-500 mb-3">1월 2일은 신년 인파가 많으니 11:30경 조금 이른 점심을 추천합니다.</p>
+        <div class="space-y-3 text-sm">
+          <div class="bg-stone-50 p-3 rounded-2xl border border-stone-200">
+            <div class="flex justify-between items-start">
+              <h3 class="font-bold text-[#1e3a5f]">나베조 (샤브샤브 뷔페)</h3>
+              <span class="text-[11px] bg-orange-100 text-orange-700 px-2 py-0.5 rounded-full">라쿠아 6층</span>
+            </div>
+            <p class="text-xs text-stone-600 mt-1">따뜻한 국물과 고기·채소 무제한. 추운 1월에 가족 외식으로 인기.</p>
+          </div>
+          <div class="bg-stone-50 p-3 rounded-2xl border border-stone-200">
+            <div class="flex justify-between items-start">
+              <h3 class="font-bold text-[#1e3a5f]">푸드코트 GO-FUN</h3>
+              <span class="text-[11px] bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">도쿄돔시티</span>
+            </div>
+            <p class="text-xs text-stone-600 mt-1">우동(하나마루), 라멘, 돈까스 등 각자 원하는 메뉴 선택 가능.</p>
+          </div>
+          <div class="bg-stone-50 p-3 rounded-2xl border border-stone-200">
+            <div class="flex justify-between items-start">
+              <h3 class="font-bold text-[#1e3a5f]">스시잔마이 / 회전초밥</h3>
+              <span class="text-[11px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full">초밥</span>
+            </div>
+            <p class="text-xs text-stone-600 mt-1">신선하고 실패 없는 정통 초밥. 가족 4인 테이블석 이용 편리.</p>
+          </div>
+          <div class="bg-stone-50 p-3 rounded-2xl border border-stone-200">
+            <div class="flex justify-between items-start">
+              <h3 class="font-bold text-[#1e3a5f]">모히칸 등 패밀리 레스토랑</h3>
+              <span class="text-[11px] bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full">양식/일식</span>
+            </div>
+            <p class="text-xs text-stone-600 mt-1">함박스테이크, 파스타 등 무난한 경양식 메뉴로 호불호 없음.</p>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Tokyo+Dome+City+restaurants" target="_blank" class="block w-full text-center bg-[#1e3a5f] text-white text-xs py-2.5 rounded-xl font-bold mt-2">
+            📍 구글 지도에서 도쿄돔 주변 식당 보기
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 모달: 이케부쿠로 쇼핑 & 맛집 -->
+    <div id="ikebukuroModal" class="hidden fixed inset-0 z-40 bg-black/50 flex items-end justify-center">
+      <div class="bg-white w-full max-w-[480px] rounded-t-3xl p-5 max-h-[85vh] overflow-y-auto">
+        <div class="flex justify-between items-center mb-3">
+          <h2 class="text-lg font-bold text-[#1e3a5f]">🛍️ 이케부쿠로 쇼핑 & 맛집</h2>
+          <button onclick="closeAllModals()" class="text-stone-400 text-2xl leading-none">&times;</button>
+        </div>
+        <p class="text-xs text-stone-500 mb-4">1월 3일(11:00~13:30) 귀국 전 짐 회수 동선을 고려해 압축 코스로 추천합니다. (신년 단축 영업 주의)</p>
+
+        <div class="space-y-4 text-sm">
+          <div>
+            <h3 class="text-xs font-bold text-[#e07a5f] mb-2">🎡 선샤인시티 즐길거리 & 쇼핑</h3>
+            <div class="bg-stone-50 p-3 rounded-2xl border border-stone-200">
+              <div class="flex justify-between items-start">
+                <h4 class="font-bold text-[#1e3a5f]">선샤인시티 (복합 쇼핑몰)</h4>
+                <a href="https://www.google.com/maps/search/?api=1&query=Sunshine+City+Ikebukuro" target="_blank" class="text-[11px] bg-blue-50 text-[#1e3a5f] px-2 py-0.5 rounded-lg border border-blue-100 font-semibold">📍 지도</a>
+              </div>
+              <p class="text-xs text-stone-600 mt-1">포켓몬센터·가챠·캐릭터 샵·의류 매장이 한곳에 모여 있습니다. 귀국일에는 수족관·전망대 입장보다 쇼핑·식사 위주로 동선을 짜는 편이 안전합니다.</p>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-bold text-[#e07a5f] mb-2">🍽️ 선샤인시티 인근 추천 맛집</h3>
+            <div class="space-y-2.5">
+              <div class="bg-stone-50 p-3 rounded-2xl border border-stone-200">
+                <div class="flex justify-between items-start">
+                  <h4 class="font-bold text-[#1e3a5f] text-[13px]">Mo-Mo-Paradise 선샤인 60거리점</h4>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Mo-Mo-Paradise+Ikebukuro+Sunshine+60th+Street" target="_blank" class="text-[10px] bg-blue-50 text-[#1e3a5f] px-2 py-0.5 rounded-lg border border-blue-100 font-semibold shrink-0 ml-2">📍 지도</a>
+                </div>
+                <p class="text-xs text-stone-600 mt-1">샤브샤브·스키야키 전문. 따뜻한 국물 요리로 가족 4인이 메뉴 맞추기 좋습니다.</p>
+              </div>
+              <div class="bg-stone-50 p-3 rounded-2xl border border-stone-200">
+                <div class="flex justify-between items-start">
+                  <h4 class="font-bold text-[#1e3a5f] text-[13px]">Sunshine 60 Sky Restaurants</h4>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Sunshine+60+Sky+Restaurants" target="_blank" class="text-[10px] bg-blue-50 text-[#1e3a5f] px-2 py-0.5 rounded-lg border border-blue-100 font-semibold shrink-0 ml-2">📍 지도</a>
+                </div>
+                <p class="text-xs text-stone-600 mt-1">선샤인60 빌딩 라인 레스토랑 구역으로 쇼핑몰 동선과 바로 이어져 편리합니다.</p>
+              </div>
+              <div class="bg-stone-50 p-3 rounded-2xl border border-stone-200">
+                <div class="flex justify-between items-start">
+                  <h4 class="font-bold text-[#1e3a5f] text-[13px]">JOJOEN (조조엔) @이케부쿠로 선샤인</h4>
+                  <a href="https://www.google.com/maps/search/?api=1&query=JOJOEN+Ikebukuro+Sunshine" target="_blank" class="text-[10px] bg-blue-50 text-[#1e3a5f] px-2 py-0.5 rounded-lg border border-blue-100 font-semibold shrink-0 ml-2">📍 지도</a>
+                </div>
+                <p class="text-xs text-stone-600 mt-1">고기 위주의 든든한 마지막 한 끼로 추천하는 야키니쿠 전문점입니다.</p>
+              </div>
+              <div class="bg-stone-50 p-3 rounded-2xl border border-stone-200">
+                <div class="flex justify-between items-start">
+                  <h4 class="font-bold text-[#1e3a5f] text-[13px]">Ginger's beach Sunshine (59F)</h4>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Ginger's+beach+Sunshine+Ikebukuro" target="_blank" class="text-[10px] bg-blue-50 text-[#1e3a5f] px-2 py-0.5 rounded-lg border border-blue-100 font-semibold shrink-0 ml-2">📍 지도</a>
+                </div>
+                <p class="text-xs text-stone-600 mt-1">선샤인60 상층부에 위치해 일식 외 분위기를 바꾸고 싶을 때 대안이 됩니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-bold text-[#e07a5f] mb-2">🏬 이케부쿠로역 근방 백화점 · 쇼핑몰</h3>
+            <div class="space-y-2.5">
+              <div class="bg-stone-50 p-3 rounded-2xl border border-stone-200">
+                <div class="flex justify-between items-start">
+                  <h4 class="font-bold text-[#1e3a5f] text-[13px]">세이부백화점 이케부쿠로 본점</h4>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Seibu+Ikebukuro+Main+Store" target="_blank" class="text-[10px] bg-blue-50 text-[#1e3a5f] px-2 py-0.5 rounded-lg border border-blue-100 font-semibold shrink-0 ml-2">📍 지도</a>
+                </div>
+                <p class="text-xs text-stone-600 mt-1">역 직결 대형 백화점. 리뉴얼·공사 영향으로 층별 운영 현황을 미리 확인하세요.</p>
+              </div>
+              <div class="bg-stone-50 p-3 rounded-2xl border border-stone-200">
+                <div class="flex justify-between items-start">
+                  <h4 class="font-bold text-[#1e3a5f] text-[13px]">도부백화점 이케부쿠로점</h4>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Tobu+Department+Store+Ikebukuro" target="_blank" class="text-[10px] bg-blue-50 text-[#1e3a5f] px-2 py-0.5 rounded-lg border border-blue-100 font-semibold shrink-0 ml-2">📍 지도</a>
+                </div>
+                <p class="text-xs text-stone-600 mt-1">니시이케부쿠로 쪽 대형 백화점으로 선물용 식품·브랜드 쇼핑을 묶기 좋습니다.</p>
+              </div>
+              <div class="bg-stone-50 p-3 rounded-2xl border border-stone-200">
+                <div class="flex justify-between items-start">
+                  <h4 class="font-bold text-[#1e3a5f] text-[13px]">이케부쿠로 파르코 (PARCO)</h4>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Ikebukuro+PARCO" target="_blank" class="text-[10px] bg-blue-50 text-[#1e3a5f] px-2 py-0.5 rounded-lg border border-blue-100 font-semibold shrink-0 ml-2">📍 지도</a>
+                </div>
+                <p class="text-xs text-stone-600 mt-1">패션·잡화 및 캐릭터/굿즈 계열 매장을 함께 둘러보기 좋은 쇼핑몰입니다.</p>
+              </div>
+              <div class="bg-stone-50 p-3 rounded-2xl border border-stone-200">
+                <div class="flex justify-between items-start">
+                  <h4 class="font-bold text-[#1e3a5f] text-[13px]">루미네 이케부쿠로 (LUMINE)</h4>
+                  <a href="https://www.google.com/maps/search/?api=1&query=LUMINE+Ikebukuro" target="_blank" class="text-[10px] bg-blue-50 text-[#1e3a5f] px-2 py-0.5 rounded-lg border border-blue-100 font-semibold shrink-0 ml-2">📍 지도</a>
+                </div>
+                <p class="text-xs text-stone-600 mt-1">역세권 패션·라이프스타일 쇼핑몰로 짧은 체류 시간에 들르기 편합니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 모달: 체크리스트 -->
+    <div id="checklistModal" class="hidden fixed inset-0 z-40 bg-black/50 flex items-end justify-center">
+      <div class="bg-white w-full max-w-[480px] rounded-t-3xl p-5 max-h-[85vh] overflow-y-auto">
+        <div class="flex justify-between items-center mb-3">
+          <h2 class="text-lg font-bold text-[#1e3a5f]">✅ 출발 전 체크리스트</h2>
+          <button onclick="closeAllModals()" class="text-stone-400 text-2xl leading-none">&times;</button>
+        </div>
+        <div class="w-full bg-stone-200 h-2.5 rounded-full overflow-hidden mb-1">
+          <div id="progressBar" class="bg-[#e07a5f] h-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <p id="progressText" class="text-right text-xs font-bold text-[#e07a5f] mb-4">0 / 13 완료</p>
+        <div id="checklistContainer" class="space-y-2.5"></div>
+      </div>
+    </div>
+
+    <!-- 모달: 입국 준비 (비짓재팬웹) -->
+    <div id="vjwModal" class="hidden fixed inset-0 z-40 bg-black/50 flex items-end justify-center">
+      <div class="bg-white w-full max-w-[480px] rounded-t-3xl p-5 max-h-[85vh] overflow-y-auto">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-lg font-bold text-[#1e3a5f]">🛂 입국 준비 · 비짓재팬웹</h2>
+          <button onclick="closeAllModals()" class="text-stone-400 text-2xl leading-none">&times;</button>
+        </div>
+        <div class="space-y-3 text-sm text-stone-700">
+          <div class="bg-blue-50 p-3 rounded-xl border border-blue-100 text-xs text-blue-900">
+            <strong>💡 안내:</strong> 카카오톡에서 열었을 때 '외부 브라우저로 열기' 버튼이 보이면 눌러주세요.
+          </div>
+          <ol class="list-decimal list-inside space-y-2 text-xs leading-relaxed">
+            <li>아래 공식 사이트 접속 후 계정 생성 및 로그인</li>
+            <li>이용자 정보 등록 (여권 사진 촬영 및 가족 동반자 추가)</li>
+            <li>입국·귀국 예정 등록 (진에어 LJ235 / 숙소 정보 입력)</li>
+            <li>입국심사 및 세관신고 사전 입력 완료</li>
+            <li>생성된 <strong>QR코드 스크린샷</strong> 저장 (공항 와이파이 불안정 대비)</li>
+          </ol>
+          <a href="https://vjw-lp.digital.go.jp/ko/" target="_blank" class="block w-full text-center bg-[#e07a5f] text-white font-bold text-xs py-3 rounded-xl mt-3 shadow-sm">
+            비짓재팬웹(Visit Japan Web) 바로가기
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const scheduleData = {
+      1: {
+        title: "Day 1 · 12월 31일(목)",
+        sub: "도쿄 도착 · 신주쿠 친구 만남",
+        items: [
+          { time: "08:05", title: "인천공항 T2 출발", desc: "진에어 LJ235 탑승", map: "Incheon International Airport Terminal 2" },
+          { time: "10:45", title: "나리타공항 T1 도착", desc: "입국 수속 및 수하물 수령", map: "Narita Airport Terminal 1" },
+          { time: "11:30~12:30", title: "스카이라이너 탑승", desc: "나리타 T1 → 닛포리역 이동", map: "Nippori Station" },
+          { time: "이후", title: "JR 야마노테선 이동", desc: "닛포리역 → 오츠카역 (숙소 짐 보관 확인)", map: "Otsuka Station" },
+          { time: "14:30", title: "친구와 만남 (신주쿠)", desc: "하나노마이 신주쿠 니시구치점", map: "Hananomai Shinjuku Nishiguchi" },
+          { time: "16:00 이후", title: "숙소 체크인", desc: "Neighbors Hotel Tokyo Otsuka", map: "Neighbors Hotel Tokyo Otsuka" },
+          { time: "저녁", title: "자유시간", desc: "오츠카 주변 식사 및 편의점 탐방", map: "Otsuka Station South Exit" }
+        ]
+      },
+      2: {
+        title: "Day 2 · 1월 1일(금)",
+        sub: "후지산 일일 투어",
+        items: [
+          { time: "06:00 전후", title: "숙소 출발", desc: "도쿄역 마루노우치 집합 장소로 이동", map: "Tokyo Station Marunouchi" },
+          { time: "07:30", title: "후지산 투어 출발", desc: "일일 투어 시작", map: "Tokyo Station Marunouchi North Exit" },
+          { time: "코스 1 · 30분", title: "오이시 공원 & 가와구치호", desc: "셀프 가이드 · 대자연의 사계절 팔레트, 가와구치호와 후지산 절경 감상", map: "Oishi Park Kawaguchiko" },
+          { time: "코스 2 · 15분", title: "가와구치코 자연생활센터", desc: "셀프 가이드 · 2층에서 붉은 도리이와 후지산이 어우러진 뷰 촬영", map: "Kawaguchiko Natural Living Center" },
+          { time: "코스 3 · 15분", title: "로손 후지카와구치코 타운 홀", desc: "셀프 가이드 · 후지산을 배경으로 한 유명한 로손 편의점 스냅 촬영", map: "Lawson Fujikawaguchiko Town Hall" },
+          { time: "코스 4 · 30분", title: "점심 식사", desc: "혼잡 및 대기 주의! 점심을 직접 준비하거나 가이드에게 식당 예약 문의 권장", map: "" },
+          { time: "코스 5 · 45분", title: "아라쿠라야마 센겐 공원 & 오층탑", desc: "셀프 가이드 · 신쿠라야마 공원 전망대에서 오층탑과 후지산 대표 뷰 감상", map: "Arakurayama Sengen Park" },
+          { time: "코스 6 · 15분", title: "아라쿠라 후지 겐센 신사 & 요바이디", desc: "셀프 가이드 · 705년 창건된 신사 및 주오 타카마가하라 요바이디 도리이", map: "Arakura Fuji Sengen Shrine" },
+          { time: "코스 7 · 15분", title: "히카와 시계 가게", desc: "셀프 가이드 · 하늘 계단 마을 거리와 쇼와 복고풍 감성의 후지산 절경", map: "Hikawa Clock Shop Fujiyoshida" },
+          { time: "코스 8 · 1시간", title: "오시노 핫카이 & 신나쇼 강", desc: "셀프 가이드 · 일본 명수 100선, 후지산 눈 녹은 맑은 샘물 연못 탐방", map: "Oshino Hakkai" },
+          { time: "코스 9 · 20분", title: "야마나카코무라", desc: "셀프 가이드 · 맑은 야마나카호에서 가까이 보는 후지산과 백조 풍경", map: "Yamanakako Village" },
+          { time: "18:00 전후", title: "도쿄역 복귀 및 저녁 식사 (추천 체인점)", desc: "※ 1월 1일 영업 예상 (단축 영업 주의)<br>• <b>도쿄 라멘 스트리트</b>(역 직결/연중무휴): 히루가오(소금), 오레시키 준(돈코츠), 로쿠린샤(츠케멘), 소라노이로<br>• <b>팝업 라멘</b>(미드타운 야에스, 도보 3분)<br>• <b>규동·덮밥</b>(도보 3~7분): 요시노야, 마츠야, 스키야<br>• <b>우동</b>: 마루가메 제면, 하나마루 우동", map: "Tokyo Ramen Street" },
+          { time: "저녁 이후", title: "숙소 복귀 및 휴식", desc: "JR 야마노테선 타고 오츠카역 이동 (역 앞 체인점/편의점도 대안 가능)", map: "Neighbors Hotel Tokyo Otsuka" }
+        ]
+      },
+      3: {
+        title: "Day 3 · 1월 2일(토)",
+        sub: "고라쿠엔 · 도쿄돔 · 스파 라쿠아 · 재춘이네 저녁",
+        items: [
+          { time: "09:00~10:30", title: "고이시카와 고라쿠엔", desc: "일본 전통 정원 여유롭게 산책", map: "Koishikawa Korakuen Garden" },
+          { time: "11:00~12:00", title: "신년 스모 선수 행사", desc: "도쿄돔시티 내 행사 관람 (현장 시간 재확인)", map: "Tokyo Dome City" },
+          { time: "12:00~13:30", title: "점심 & 도쿄돔시티 구경", desc: "하단 '도쿄돔 맛집' 탭 참고 · 쇼핑 및 산책", map: "Tokyo Dome City Attractions" },
+          { time: "13:30~16:30", title: "스파 라쿠아 (앞당긴 일정)", desc: "천연 온천, 노천탕, 휴식 (미성년자 규정 확인)", map: "Spa LaQua Tokyo" },
+          { time: "저녁", title: "재춘이네 만나서 식사 예정", desc: "장소 미정 (추후 확정)", map: "" }
+        ]
+      },
+      4: {
+        title: "Day 4 · 1월 3일(일)",
+        sub: "와세다대학교 · 이케부쿠로 · 귀국",
+        items: [
+          { time: "08:30~09:00", title: "체크아웃 준비", desc: "짐 정리 및 숙소 짐 보관 처리", map: "Neighbors Hotel Tokyo Otsuka" },
+          { time: "09:00~10:30", title: "와세다대학교", desc: "겨울 휴업 중 · 외관 사진 위주", map: "Waseda University" },
+          { time: "11:00~13:30", title: "이케부쿠로 (선샤인시티)", desc: "쇼핑 및 점심 식사 (하단 '이케부쿠로 쇼핑' 탭 참고)", map: "Sunshine City Ikebukuro" },
+          { time: "13:30~14:30", title: "이동 및 짐 회수", desc: "오츠카 숙소에서 짐 찾기", map: "Neighbors Hotel Tokyo Otsuka" },
+          { time: "15:00 전후", title: "닛포리역 도착", desc: "스카이라이너 탑승 준비", map: "Nippori Station" },
+          { time: "15:40 전후", title: "스카이라이너 탑승", desc: "닛포리역 → 나리타 T1 (약 16:23 도착)", map: "Narita Airport Terminal 1" },
+          { time: "18:55", title: "나리타공항 T1 출발", desc: "진에어 LJ264 (인천 21:40 도착)", map: "Narita Airport Terminal 1" }
+        ]
+      }
+    };
+
+    const checklistItems = [
+      "스카이라이너 왕복 바우처 및 이용 방법 확인",
+      "후지산 투어 예약 확인 및 점심 준비 여부 결정",
+      "스파 라쿠아 1월 2일 요금 및 미성년자 이용 규정 확인",
+      "1월 3일 숙소 체크아웃 후 짐 보관 방법 확인",
+      "와세다대학교 신년 캠퍼스 출입 가능 여부 확인",
+      "이케부쿠로 쇼핑몰 신년 영업시간 확인",
+      "신주쿠 친구 만남 & 1/2 재춘이네 저녁 장소 확인",
+      "클룩 바우처 출력",
+      "여행자 보험 가입",
+      "로밍 가입 (eSIM / 유심 등)",
+      "환전하기 (엔화 현금)",
+      "카드 준비 (스이카카드 사기, 이코카카드 챙기기)",
+      "옷 싸기 (속옷 3, 양말 3, 바지 2, 긴팔 2, 옷걸이 5, 편한옷 1, 화장품)"
+    ];
+
+    // 실시간 도쿄 날씨 불러오기 (Open-Meteo 무료 API, 키 불필요)
+    let weatherLoaded = false;
+    const wmoToEmoji = (code) => {
+      if (code === 0) return ["☀️", "맑음"];
+      if (code <= 2) return ["🌤️", "구름조금"];
+      if (code === 3) return ["☁️", "흐림"];
+      if (code <= 48) return ["🌫️", "안개"];
+      if (code <= 67) return ["🌧️", "비"];
+      if (code <= 77) return ["🌨️", "눈"];
+      if (code <= 82) return ["🌦️", "소나기"];
+      return ["⛈️", "뇌우"];
+    };
+
+    async function loadTokyoWeather(force = false) {
+      if (weatherLoaded && !force) return;
+      const curEl = document.getElementById('weatherCurrent');
+      const dailyEl = document.getElementById('weatherDaily');
+      curEl.textContent = "실시간 날씨를 불러오는 중...";
+      dailyEl.innerHTML = "";
+
+      try {
+        const url = "https://api.open-meteo.com/v1/forecast?latitude=35.6895&longitude=139.6917&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=14";
+        const res = await fetch(url);
+        const data = await res.json();
+
+        const [curEmoji, curText] = wmoToEmoji(data.current.weather_code);
+        curEl.innerHTML = `현재 도쿄: <strong class="text-[#1e3a5f]">${curEmoji} ${Math.round(data.current.temperature_2m)}°C (${curText})</strong>`;
+
+        const tripDates = [
+          { date: "2026-12-31", label: "12/31(목)" },
+          { date: "2027-01-01", label: "1/1(금)" },
+          { date: "2027-01-02", label: "1/2(토)" },
+          { date: "2027-01-03", label: "1/3(일)" }
+        ];
+
+        const timeArr = data.daily.time;
+        tripDates.forEach(td => {
+          const idx = timeArr.indexOf(td.date);
+          if (idx !== -1) {
+            const [em] = wmoToEmoji(data.daily.weather_code[idx]);
+            const tMax = Math.round(data.daily.temperature_2m_max[idx]);
+            const tMin = Math.round(data.daily.temperature_2m_min[idx]);
+            const pop = data.daily.precipitation_probability_max[idx] ?? 0;
+            dailyEl.innerHTML += `
+              <div class="bg-white rounded-xl p-1.5 border border-blue-100 shadow-sm">
+                <div class="text-[10px] font-bold text-[#1e3a5f]">${td.label}</div>
+                <div class="text-base my-0.5">${em}</div>
+                <div class="text-[10px] font-semibold"><span class="text-red-500">${tMax}°</span> / <span class="text-blue-500">${tMin}°</span></div>
+                <div class="text-[9px] text-stone-400">강수 ${pop}%</div>
+              </div>
+            `;
+          } else {
+            dailyEl.innerHTML += `
+              <div class="bg-white/60 rounded-xl p-1.5 border border-blue-100">
+                <div class="text-[10px] font-bold text-stone-500">${td.label}</div>
+                <div class="text-[10px] text-stone-400 mt-2">예보 대기</div>
+              </div>
+            `;
+          }
+        });
+        weatherLoaded = true;
+      } catch (err) {
+        curEl.textContent = "날씨 정보를 불러오지 못했습니다. 잠시 후 새로고침을 눌러주세요.";
+      }
+    }
+
+    function switchDay(day) {
+      document.querySelectorAll('.day-tab').forEach(btn => {
+        btn.className = "day-tab flex-1 py-2 px-3 rounded-xl text-xs font-medium bg-white/10 text-blue-100 whitespace-nowrap transition";
+      });
+      document.getElementById(`tab-${day}`).className = "day-tab flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-[#e07a5f] text-white shadow-sm whitespace-nowrap transition";
+
+      const data = scheduleData[day];
+      let html = `
+        <div class="mb-4">
+          <h2 class="text-lg font-bold text-[#1e3a5f]">${data.title}</h2>
+          <p class="text-xs text-stone-500 mt-0.5">${data.sub}</p>
+        </div>
+        <div class="space-y-3 border-l-2 border-[#e07a5f]/30 pl-4 ml-1">
+      `;
+      data.items.forEach(item => {
+        const mapBtn = item.map
+          ? `<a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(item.map)}" target="_blank" class="inline-flex items-center gap-1 mt-2 text-[11px] font-semibold text-[#1e3a5f] bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-100">📍 길찾기</a>`
+          : '';
+        html += `
+          <div class="relative bg-white p-3.5 rounded-2xl shadow-sm border border-stone-100">
+            <span class="absolute -left-[22px] top-4 w-3 h-3 rounded-full bg-[#e07a5f] border-2 border-[#faf8f5]"></span>
+            <p class="text-xs font-bold text-[#e07a5f]">${item.time}</p>
+            <h3 class="text-sm font-bold text-stone-800 mt-0.5">${item.title}</h3>
+            <p class="text-xs text-stone-600 mt-0.5 leading-relaxed">${item.desc}</p>
+            ${mapBtn}
+          </div>
+        `;
+      });
+      html += `</div>`;
+      document.getElementById('scheduleContainer').innerHTML = html;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderChecklist() {
+      const saved = JSON.parse(localStorage.getItem('tokyoChecklist2026') || '{}');
+      const container = document.getElementById('checklistContainer');
+      container.innerHTML = '';
+      let done = 0;
+      checklistItems.forEach((text, i) => {
+        const isChecked = !!saved[i];
+        if (isChecked) done++;
+        container.innerHTML += `
+          <label class="flex items-start gap-3 p-3 bg-stone-50 rounded-xl border border-stone-200 cursor-pointer">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCheck(${i})" class="mt-0.5 w-4 h-4 accent-[#e07a5f]">
+            <span class="text-xs ${isChecked ? 'line-through text-stone-400' : 'text-stone-700 font-medium'}">${text}</span>
+          </label>
+        `;
+      });
+      const pct = Math.round((done / checklistItems.length) * 100);
+      document.getElementById('progressBar').style.width = `${pct}%`;
+      document.getElementById('progressText').textContent = `${done} / ${checklistItems.length} 완료`;
+    }
+
+    function toggleCheck(idx) {
+      const saved = JSON.parse(localStorage.getItem('tokyoChecklist2026') || '{}');
+      saved[idx] = !saved[idx];
+      localStorage.setItem('tokyoChecklist2026', JSON.stringify(saved));
+      renderChecklist();
+    }
+
+    function openModal(id) {
+      closeAllModals();
+      document.getElementById(id).classList.remove('hidden');
+    }
+    function closeAllModals() {
+      ['infoModal', 'foodModal', 'ikebukuroModal', 'checklistModal', 'vjwModal'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+    }
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt).then(() => alert('숙소 영문 주소가 복사되었습니다!'));
+    }
+
+    const today = new Intl.DateTimeFormat('en-CA',
+      {timeZone:'Asia/Tokyo'}).format(new Date());
+    switchDay({'2026-12-31':1,'2027-01-01':2,
+      '2027-01-02':3,'2027-01-03':4}[today] || 1);
+    renderChecklist();
+  </script>
+</body>
+</html>
