@@ -31,7 +31,7 @@
         <button onclick="switchDay(1)" id="tab-1" class="day-tab flex-1 py-2 px-3 rounded-xl text-xs font-medium bg-white/10 text-blue-100 whitespace-nowrap transition">Day 1 · 12/31</button>
         <button onclick="switchDay(2)" id="tab-2" class="day-tab flex-1 py-2 px-3 rounded-xl text-xs font-medium bg-white/10 text-blue-100 whitespace-nowrap transition">Day 2 · 1/1</button>
         <button onclick="switchDay(3)" id="tab-3" class="day-tab flex-1 py-2 px-3 rounded-xl text-xs font-medium bg-white/10 text-blue-100 whitespace-nowrap transition">Day 3 · 1/2</button>
-        <button onclick="switchDay(4)" id="tab-4" class="day-tab flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-[#e07a5f] text-white shadow-sm whitespace-nowrap transition">Day 4 · 1/3</button>
+        <button onclick="switchDay(4)" id="tab-4" class="day-tab flex-1 py-2 px-3 rounded-xl text-xs font-medium bg-white/10 text-blue-100 whitespace-nowrap transition">Day 4 · 1/3</button>
       </div>
     </header>
 
@@ -40,27 +40,23 @@
       <div id="scheduleContainer"></div>
     </main>
 
-    <!-- 하단 고정 네비게이션 (5개 탭) -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white border-t border-stone-200 px-1 py-2 flex justify-around items-center z-30 shadow-lg">
-      <button onclick="closeAllModals()" class="flex flex-col items-center text-[#1e3a5f] text-[10px] font-bold flex-1">
+    <!-- 하단 고정 네비게이션 (4개 탭) -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white border-t border-stone-200 px-2 py-2 flex justify-around items-center z-30 shadow-lg">
+      <button onclick="closeAllModals()" class="flex flex-col items-center text-[#1e3a5f] text-[11px] font-bold flex-1">
         <span class="text-lg">🗓️</span>
         <span class="mt-0.5">일정표</span>
       </button>
-      <button onclick="openModal('foodModal')" class="flex flex-col items-center text-stone-500 text-[10px] font-medium flex-1">
+      <button onclick="openModal('foodModal')" class="flex flex-col items-center text-stone-500 text-[11px] font-medium flex-1">
         <span class="text-lg">🍜</span>
         <span class="mt-0.5">도쿄돔 맛집</span>
       </button>
-      <button onclick="openModal('ikebukuroModal')" class="flex flex-col items-center text-stone-500 text-[10px] font-medium flex-1">
+      <button onclick="openModal('ikebukuroModal')" class="flex flex-col items-center text-stone-500 text-[11px] font-medium flex-1">
         <span class="text-lg">🛍️</span>
         <span class="mt-0.5">이케부쿠로 쇼핑</span>
       </button>
-      <button onclick="openModal('checklistModal')" class="flex flex-col items-center text-stone-500 text-[10px] font-medium flex-1">
+      <button onclick="openModal('checklistModal')" class="flex flex-col items-center text-stone-500 text-[11px] font-medium flex-1">
         <span class="text-lg">✅</span>
         <span class="mt-0.5">체크리스트</span>
-      </button>
-      <button onclick="openModal('vjwModal')" class="flex flex-col items-center text-stone-500 text-[10px] font-medium flex-1">
-        <span class="text-lg">🛂</span>
-        <span class="mt-0.5">입국 준비</span>
       </button>
     </nav>
 
@@ -261,46 +257,26 @@
       </div>
     </div>
 
-    <!-- 모달: 입국 준비 (비짓재팬웹) -->
-    <div id="vjwModal" class="hidden fixed inset-0 z-40 bg-black/50 flex items-end justify-center">
-      <div class="bg-white w-full max-w-[480px] rounded-t-3xl p-5 max-h-[85vh] overflow-y-auto">
-        <div class="flex justify-between items-center mb-4">
-          <h2 class="text-lg font-bold text-[#1e3a5f]">🛂 입국 준비 · 비짓재팬웹</h2>
-          <button onclick="closeAllModals()" class="text-stone-400 text-2xl leading-none">&times;</button>
-        </div>
-        <div class="space-y-3 text-sm text-stone-700">
-          <div class="bg-blue-50 p-3 rounded-xl border border-blue-100 text-xs text-blue-900">
-            <strong>💡 안내:</strong> 카카오톡에서 열었을 때 '외부 브라우저로 열기' 버튼이 보이면 눌러주세요.
-          </div>
-          <ol class="list-decimal list-inside space-y-2 text-xs leading-relaxed">
-            <li>아래 공식 사이트 접속 후 계정 생성 및 로그인</li>
-            <li>이용자 정보 등록 (여권 사진 촬영 및 가족 동반자 추가)</li>
-            <li>입국·귀국 예정 등록 (진에어 LJ235 / 숙소 정보 입력)</li>
-            <li>입국심사 및 세관신고 사전 입력 완료</li>
-            <li>생성된 <strong>QR코드 스크린샷</strong> 저장 (공항 와이파이 불안정 대비)</li>
-          </ol>
-          <a href="https://vjw-lp.digital.go.jp/ko/" target="_blank" class="block w-full text-center bg-[#e07a5f] text-white font-bold text-xs py-3 rounded-xl mt-3 shadow-sm">
-            비짓재팬웹(Visit Japan Web) 바로가기
-          </a>
-        </div>
-      </div>
-    </div>
-
   </div>
 
   <script>
     const scheduleData = {
       1: {
         title: "Day 1 · 12월 31일(목)",
-        sub: "도쿄 도착 · 신주쿠 친구 만남",
+        sub: "도쿄 도착 · 신주쿠 친구 만남 · 루미나리에 & 슈퍼",
         items: [
+          { time: "04:00", title: "기상 및 출발 준비", desc: "여권·지갑·짐 최종 확인", map: "" },
+          { time: "05:00", title: "집 앞 콜벤 탑승", desc: "인천공항 제2여객터미널(T2)로 이동", map: "Incheon International Airport Terminal 2" },
+          { time: "공항 도착 후", title: "면세품 찾기 & 라운지 식사", desc: "수속 후 면세품 수령 및 라운지에서 아침 식사", map: "Incheon International Airport Terminal 2" },
           { time: "08:05", title: "인천공항 T2 출발", desc: "진에어 LJ235 탑승", map: "Incheon International Airport Terminal 2" },
           { time: "10:45", title: "나리타공항 T1 도착", desc: "입국 수속 및 수하물 수령", map: "Narita Airport Terminal 1" },
           { time: "11:30~12:30", title: "스카이라이너 탑승", desc: "나리타 T1 → 닛포리역 이동", map: "Nippori Station" },
           { time: "이후", title: "JR 야마노테선 이동", desc: "닛포리역 → 오츠카역 (숙소 짐 보관 확인)", map: "Otsuka Station" },
           { time: "14:30", title: "친구와 만남 (신주쿠)", desc: "하나노마이 신주쿠 니시구치점", map: "Hananomai Shinjuku Nishiguchi" },
           { time: "16:00 이후", title: "숙소 체크인", desc: "Neighbors Hotel Tokyo Otsuka", map: "Neighbors Hotel Tokyo Otsuka" },
-          { time: "저녁", title: "자유시간", desc: "오츠카 주변 식사 및 편의점 탐방", map: "Otsuka Station South Exit" }
+          { time: "저녁", title: "자유시간 및 저녁 식사", desc: "오츠카 주변 식사", map: "Otsuka Station South Exit" },
+          { time: "저녁 이후", title: "루미나리에 산책 (도쿄돔시티)", desc: "TOKYO SNOW DOME CITY (17:00~24:00) · 오츠카에서 가까운 겨울 일루미네이션 명소 (12/31 연말 운영·통제 여부 확인)", map: "Tokyo Dome City" },
+          { time: "귀가 전", title: "오츠카역 주변 슈퍼마켓 장보기", desc: "간식·음료·아침거리 구매 (연말 단축 영업 주의)<br>• <b>Shimadaya Ōtsuka</b> (미나미오츠카)<br>• <b>Yoshiya saine</b> (기타오츠카)<br>• <b>Deli °f Otsuka</b> (아트레 비 오츠카 B1)<br>• <b>Seijo Ishii</b> (아트레 비 오츠카 2F)", map: "Shimadaya Otsuka" }
         ]
       },
       2: {
@@ -335,11 +311,13 @@
       },
       4: {
         title: "Day 4 · 1월 3일(일)",
-        sub: "와세다대학교 · 이케부쿠로 · 귀국",
+        sub: "사쿠라 노면전차 · 와세다대학교 · 선샤인시티 · 귀국",
         items: [
           { time: "08:30~09:00", title: "체크아웃 준비", desc: "짐 정리 및 숙소 짐 보관 처리", map: "Neighbors Hotel Tokyo Otsuka" },
-          { time: "09:00~10:30", title: "와세다대학교", desc: "겨울 휴업 중 · 외관 사진 위주", map: "Waseda University" },
-          { time: "11:00~13:30", title: "이케부쿠로 (선샤인시티)", desc: "쇼핑 및 점심 식사 (하단 '이케부쿠로 쇼핑' 탭 참고)", map: "Sunshine City Ikebukuro" },
+          { time: "가는 길 탑승", title: "사쿠라 노면전차 승차 (오츠카에키마에)", desc: "숙소에서 오츠카역 앞 정류장 도보 이동 → 도덴 아라카와선 탑승 (연초 배차 확인)", map: "Otsuka-ekimae Station" },
+          { time: "09:00~10:30", title: "와세다대학교 (와세다 정류장 하차)", desc: "겨울 휴업 중 · 외관 사진 위주 · 하차 정류장: Waseda Station", map: "Waseda Station Tokyo Sakura Tram" },
+          { time: "돌아오는 길", title: "사쿠라 노면전차 복귀 (와세다 → 오츠카)", desc: "와세다 정류장에서 <b>오츠카에키마에 방면</b> 탑승 → 오츠카에키마에 하차 후 숙소/집 방면 이동", map: "Neighbors Hotel Tokyo Otsuka" },
+          { time: "11:00~13:30", title: "이케부쿠로 선샤인시티 (도보 이동)", desc: "쇼핑 및 점심 식사 (하단 '이케부쿠로 쇼핑' 탭 참고 · 지도 기준 도보 이동)", map: "Sunshine City Ikebukuro" },
           { time: "13:30~14:30", title: "이동 및 짐 회수", desc: "오츠카 숙소에서 짐 찾기", map: "Neighbors Hotel Tokyo Otsuka" },
           { time: "15:00 전후", title: "닛포리역 도착", desc: "스카이라이너 탑승 준비", map: "Nippori Station" },
           { time: "15:40 전후", title: "스카이라이너 탑승", desc: "닛포리역 → 나리타 T1 (약 16:23 도착)", map: "Narita Airport Terminal 1" },
@@ -364,7 +342,6 @@
       "옷 싸기 (속옷 3, 양말 3, 바지 2, 긴팔 2, 옷걸이 5, 편한옷 1, 화장품)"
     ];
 
-    // 실시간 도쿄 날씨 불러오기 (Open-Meteo 무료 API, 키 불필요)
     let weatherLoaded = false;
     const wmoToEmoji = (code) => {
       if (code === 0) return ["☀️", "맑음"];
@@ -434,9 +411,12 @@
       document.querySelectorAll('.day-tab').forEach(btn => {
         btn.className = "day-tab flex-1 py-2 px-3 rounded-xl text-xs font-medium bg-white/10 text-blue-100 whitespace-nowrap transition";
       });
-      document.getElementById(`tab-${day}`).className = "day-tab flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-[#e07a5f] text-white shadow-sm whitespace-nowrap transition";
+      const activeTab = document.getElementById(`tab-${day}`);
+      if (activeTab) {
+        activeTab.className = "day-tab flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-[#e07a5f] text-white shadow-sm whitespace-nowrap transition";
+      }
 
-      const data = scheduleData[day];
+      const data = scheduleData[day] || scheduleData[1];
       let html = `
         <div class="mb-4">
           <h2 class="text-lg font-bold text-[#1e3a5f]">${data.title}</h2>
@@ -495,7 +475,7 @@
       document.getElementById(id).classList.remove('hidden');
     }
     function closeAllModals() {
-      ['infoModal', 'foodModal', 'ikebukuroModal', 'checklistModal', 'vjwModal'].forEach(id => {
+      ['infoModal', 'foodModal', 'ikebukuroModal', 'checklistModal'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
       });
     }
@@ -503,10 +483,14 @@
       navigator.clipboard.writeText(txt).then(() => alert('숙소 영문 주소가 복사되었습니다!'));
     }
 
-    const today = new Intl.DateTimeFormat('en-CA',
-      {timeZone:'Asia/Tokyo'}).format(new Date());
-    switchDay({'2026-12-31':1,'2027-01-01':2,
-      '2027-01-02':3,'2027-01-03':4}[today] || 1);
+    try {
+      const today = new Intl.DateTimeFormat('en-CA',
+        {timeZone:'Asia/Tokyo'}).format(new Date());
+      switchDay({'2026-12-31':1,'2027-01-01':2,
+        '2027-01-02':3,'2027-01-03':4}[today] || 1);
+    } catch (e) {
+      switchDay(1);
+    }
     renderChecklist();
   </script>
 </body>
