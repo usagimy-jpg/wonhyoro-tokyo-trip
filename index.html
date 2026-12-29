@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>우리 가족 도쿄 여행 가이드북 (2026.12.31 ~ 2027.01.03)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -10,10 +10,19 @@
     body { font-family: 'Noto Sans KR', sans-serif; background-color: #f4f1ea; color: #1e293b; -webkit-tap-highlight-color: transparent; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .bottom-nav { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    .badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;line-height:1.5}
+    .badge-fixed{background:#1e3a5f;color:#fff}.badge-open{background:#fff7ed;color:#c2410c;border:1px solid #fed7aa}
+    .badge-rest{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}.badge-mission{background:#fdf2f8;color:#be185d;border:1px solid #fbcfe8}
+    .badge-option{background:#f5f3ff;color:#6d28d9;border:1px solid #ddd6fe}
+    .move{display:flex;gap:6px;align-items:flex-start;margin-top:8px;background:#eff6ff;border:1px solid #dbeafe;color:#1e3a5f;border-radius:12px;padding:8px 10px;font-size:11px;line-height:1.55;font-weight:600}
+    .rest-card{background:#f0fdf7 !important;border-color:#bbf7d0 !important}
+    .mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    @media (max-width:360px){.mission-grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body class="flex justify-center min-h-screen">
-  <div class="w-full max-w-[480px] bg-[#faf8f5] min-h-screen shadow-xl relative pb-24 flex flex-col">
+  <div class="w-full max-w-[480px] bg-[#faf8f5] min-h-screen shadow-xl relative pb-28 flex flex-col">
 
     <!-- 상단 헤더 -->
     <header class="sticky top-0 z-30 bg-[#1e3a5f] text-white px-5 pt-5 pb-4 rounded-b-2xl shadow-md">
@@ -37,26 +46,48 @@
 
     <!-- 메인 콘텐츠 영역 -->
     <main class="px-4 pt-5 flex-1">
+      <section class="mb-5">
+        <div class="bg-[#1e3a5f] text-white rounded-3xl p-4 shadow-sm">
+          <p class="text-[11px] font-bold text-blue-200">이번 여행의 원칙</p>
+          <h2 class="text-base font-bold mt-1">대중교통으로, 무리하지 않고, 각자 하나씩</h2>
+          <p class="text-xs text-blue-100 leading-relaxed mt-1.5">이동은 스카이라이너 · JR 야마노테선 · 도쿄메트로로만 적어 두었어요. 확정 일정은 지키고, 나머지는 컨디션에 따라 줄여도 됩니다.</p>
+          <div class="flex flex-wrap gap-1.5 mt-3">
+            <span class="badge bg-white/15 text-white">🚆 대중교통만</span>
+            <span class="badge bg-white/15 text-white">🏨 오츠카 베이스</span>
+            <span class="badge bg-[#e07a5f] text-white">확정 3개만 고정</span>
+          </div>
+        </div>
+        <div class="mission-grid mt-3">
+          <div class="bg-white rounded-2xl border border-stone-100 shadow-sm p-3"><p class="text-xs font-bold text-[#1e3a5f]">엄마</p><p class="text-[11px] text-stone-600 mt-1 leading-relaxed">소소한 쇼핑 · 적당한 휴식<br>카페 휴식 30분은 일정입니다</p></div>
+          <div class="bg-white rounded-2xl border border-stone-100 shadow-sm p-3"><p class="text-xs font-bold text-[#1e3a5f]">남편 · 실행 대장</p><p class="text-[11px] text-stone-600 mt-1 leading-relaxed">1/3 오전 빅카메라에서 닛카 세션(파란 병)<br>하단 체크리스트대로 이동</p></div>
+          <div class="bg-white rounded-2xl border border-stone-100 shadow-sm p-3"><p class="text-xs font-bold text-[#1e3a5f]">아들</p><p class="text-[11px] text-stone-600 mt-1 leading-relaxed">1/3 오전 애니메이트 · 편의점 · 맛있는 것<br>1/1 아침 편의점 담당</p></div>
+          <div class="bg-white rounded-2xl border border-stone-100 shadow-sm p-3"><p class="text-xs font-bold text-[#1e3a5f]">딸</p><p class="text-[11px] text-stone-600 mt-1 leading-relaxed">1/2 도쿄돔 라쿠아 쇼핑 · 1/3 선샤인시티<br>키디랜드 치이카와 굿즈 · ALTA 옷 쇼핑</p></div>
+        </div>
+      </section>
       <div id="scheduleContainer"></div>
     </main>
 
-    <!-- 하단 고정 네비게이션 (4개 탭) -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white border-t border-stone-200 px-2 py-2 flex justify-around items-center z-30 shadow-lg">
-      <button onclick="closeAllModals()" class="flex flex-col items-center text-[#1e3a5f] text-[11px] font-bold flex-1">
+    <!-- 하단 고정 네비게이션 (5개 탭) -->
+    <nav class="bottom-nav fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white border-t border-stone-200 px-2 pt-2 flex justify-around items-center z-30 shadow-lg">
+      <button onclick="closeAllModals()" class="flex flex-col items-center text-[#1e3a5f] text-[10px] font-bold flex-1 whitespace-nowrap">
         <span class="text-lg">🗓️</span>
         <span class="mt-0.5">일정표</span>
       </button>
-      <button onclick="openModal('foodModal')" class="flex flex-col items-center text-stone-500 text-[11px] font-medium flex-1">
+      <button onclick="openModal('foodModal')" class="flex flex-col items-center text-stone-500 text-[10px] font-medium flex-1 whitespace-nowrap">
         <span class="text-lg">🍜</span>
         <span class="mt-0.5">도쿄돔 맛집</span>
       </button>
-      <button onclick="openModal('ikebukuroModal')" class="flex flex-col items-center text-stone-500 text-[11px] font-medium flex-1">
+      <button onclick="openModal('ikebukuroModal')" class="flex flex-col items-center text-stone-500 text-[10px] font-medium flex-1 whitespace-nowrap">
         <span class="text-lg">🛍️</span>
         <span class="mt-0.5">이케부쿠로 쇼핑</span>
       </button>
-      <button onclick="openModal('checklistModal')" class="flex flex-col items-center text-stone-500 text-[11px] font-medium flex-1">
+      <button onclick="openModal('checklistModal')" class="flex flex-col items-center text-stone-500 text-[10px] font-medium flex-1 whitespace-nowrap">
         <span class="text-lg">✅</span>
         <span class="mt-0.5">체크리스트</span>
+      </button>
+      <button onclick="openModal('husbandModal')" class="flex flex-col items-center text-stone-500 text-[10px] font-medium flex-1 whitespace-nowrap">
+        <span class="text-lg">🧭</span>
+        <span class="mt-0.5">남편 체크</span>
       </button>
     </nav>
 
@@ -88,19 +119,22 @@
             <h3 class="font-bold text-[#e07a5f] mb-2">🏨 숙소 (3박 / 4인)</h3>
             <p class="font-semibold">Neighbors Hotel Tokyo Otsuka</p>
             <p class="text-stone-600 text-xs mt-1">도쿄도 도시마구 미나미오츠카 3-38-5 (오츠카역 남쪽 출구 도보 3분)</p>
+            <p class="text-stone-600 text-xs mt-1">체크아웃 후 짐 보관 불가 (호스트 확인) — 1월 3일은 캐리어 3개를 이케부쿠로역 코인로커에 보관 (M 700엔 · 가장 큰 L 보통 900엔, 주말·성수기 최대 1,100엔). L 안쪽은 높이 86×너비 34×깊이 65cm라 캐리어 두께가 34cm를 넘으면 안 들어가요</p>
             <div class="flex gap-2 mt-2.5">
               <button onclick="copyText('Neighbors Hotel Tokyo Otsuka, 3-38-5 Minamiotsuka, Toshima City, Tokyo')" class="flex-1 bg-[#1e3a5f] text-white text-xs py-2 rounded-xl font-medium">영문 주소 복사</button>
               <a href="https://www.google.com/maps/search/?api=1&query=Neighbors+Hotel+Tokyo+Otsuka" target="_blank" class="flex-1 bg-stone-200 text-stone-800 text-xs py-2 rounded-xl font-medium text-center">지도 보기</a>
             </div>
+            <p id="copyToast" class="text-[11px] text-[#e07a5f] font-semibold mt-2 hidden">숙소 영문 주소가 복사되었습니다!</p>
           </div>
           <div class="bg-stone-50 p-3.5 rounded-2xl border border-stone-200">
             <h3 class="font-bold text-[#e07a5f] mb-2">🗻 후지산 투어 예약 (1/1)</h3>
-            <p class="text-xs text-stone-600 mt-1">07:30 출발 · 18:00 복귀 (교통 및 기상 상황에 따라 변동)</p>
+            <p class="text-xs text-stone-600 mt-1">07:30 출발 · 18:00 복귀 (교통 및 기상 상황에 따라 변동) · <b class="text-stone-800">점심 포함</b></p>
           </div>
           <div class="bg-stone-50 p-3.5 rounded-2xl border border-stone-200">
             <h3 class="font-bold text-[#e07a5f] mb-2">🚆 공항 교통</h3>
             <p>게이세이 스카이라이너 왕복 4명 예약 완료</p>
             <p class="text-xs text-stone-600 mt-1">결제 US$72.52 · 귀국편은 닛포리에서 약 15:40 출발 예정</p>
+            <p class="text-xs text-stone-600 mt-2 leading-relaxed"><b class="text-stone-800">시내 이동 원칙:</b> 오츠카 ↔ 이케부쿠로는 JR 야마노테선 한 정거장, 오츠카 ↔ 신주쿠·도쿄·닛포리도 야마노테선, 도쿄돔·고라쿠엔은 이케부쿠로 환승 마루노우치선으로 다닙니다.</p>
           </div>
         </div>
       </div>
@@ -113,7 +147,7 @@
           <h2 class="text-lg font-bold text-[#1e3a5f]">🍜 도쿄돔시티 식사 추천</h2>
           <button onclick="closeAllModals()" class="text-stone-400 text-2xl leading-none">&times;</button>
         </div>
-        <p class="text-xs text-stone-500 mb-3">1월 2일은 신년 인파가 많으니 11:30경 조금 이른 점심을 추천합니다.</p>
+        <p class="text-xs text-stone-500 mb-3">1월 2일 스파 라쿠아(11:00~14:00) 이용 중 점심은 시설 내 또는 도쿄돔시티에서 해결하세요. 신년 인파가 많으니 조금 이른 점심을 추천합니다.</p>
         <div class="space-y-3 text-sm">
           <div class="bg-stone-50 p-3 rounded-2xl border border-stone-200">
             <div class="flex justify-between items-start">
@@ -157,11 +191,38 @@
           <h2 class="text-lg font-bold text-[#1e3a5f]">🛍️ 이케부쿠로 쇼핑 & 맛집</h2>
           <button onclick="closeAllModals()" class="text-stone-400 text-2xl leading-none">&times;</button>
         </div>
-        <p class="text-xs text-stone-500 mb-4">1월 3일(11:00~13:30) 귀국 전 짐 회수 동선을 고려해 압축 코스로 추천합니다. (신년 단축 영업 주의)</p>
+        <p class="text-xs text-stone-500 mb-4">이케부쿠로 가족 미션 쇼핑은 마지막 날인 1월 3일 오전에 합니다. 1월 2일은 도쿄돔·라쿠아에서만 보내요. (신년 단축 영업 주의)</p>
 
         <div class="space-y-4 text-sm">
           <div>
-            <h3 class="text-xs font-bold text-[#e07a5f] mb-2">🎡 선샤인시티 즐길거리 & 쇼핑</h3>
+            <h3 class="text-xs font-bold text-[#e07a5f] mb-2">🎯 1월 3일 오전 가족 미션 (10:00~11:00)</h3>
+            <div class="space-y-2.5">
+              <div class="bg-stone-50 p-3 rounded-2xl border border-stone-200">
+                <div class="flex justify-between items-start">
+                  <h4 class="font-bold text-[#1e3a5f] text-[13px]">치이카와랜드 이케부쿠로 PARCO점 (B2)</h4>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Chiikawa+Land+Ikebukuro+PARCO" target="_blank" class="text-[10px] bg-blue-50 text-[#1e3a5f] px-2 py-0.5 rounded-lg border border-blue-100 font-semibold shrink-0 ml-2">📍 지도</a>
+                </div>
+                <p class="text-xs text-stone-600 mt-1">⚠️ 1/2~1/5 신년 초매일 기간에는 LINE 입점 예약제라 예약 없이는 못 들어갈 수 있어요. 예약이 없으면 선샤인시티 키디랜드의 치이카와 굿즈로 대신하세요.</p>
+              </div>
+              <div class="bg-stone-50 p-3 rounded-2xl border border-stone-200">
+                <div class="flex justify-between items-start">
+                  <h4 class="font-bold text-[#1e3a5f] text-[13px]">애니메이트 이케부쿠로 본점</h4>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Animate+Ikebukuro+Main+Store" target="_blank" class="text-[10px] bg-blue-50 text-[#1e3a5f] px-2 py-0.5 rounded-lg border border-blue-100 font-semibold shrink-0 ml-2">📍 지도</a>
+                </div>
+                <p class="text-xs text-stone-600 mt-1">아들 미션. 1월 3일 10:00~20:00 영업. 오전 미션 시간에 둘러보세요.</p>
+              </div>
+              <div class="bg-stone-50 p-3 rounded-2xl border border-stone-200">
+                <div class="flex justify-between items-start">
+                  <h4 class="font-bold text-[#1e3a5f] text-[13px]">빅카메라 이케부쿠로 본점</h4>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Bic+Camera+Ikebukuro+Main+Store" target="_blank" class="text-[10px] bg-blue-50 text-[#1e3a5f] px-2 py-0.5 rounded-lg border border-blue-100 font-semibold shrink-0 ml-2">📍 지도</a>
+                </div>
+                <p class="text-xs text-stone-600 mt-1">남편 미션: <b>닛카 세션(파란 병)</b> 구매. 1월 3일 10:00~20:00 영업. 14:00쯤 이케부쿠로역 로커에서 짐을 회수할 때 위탁 캐리어에 옷으로 감싸 포장하세요.</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-bold text-[#e07a5f] mb-2">🎡 선샤인시티 즐길거리 & 쇼핑 (1월 3일)</h3>
             <div class="bg-stone-50 p-3 rounded-2xl border border-stone-200">
               <div class="flex justify-between items-start">
                 <h4 class="font-bold text-[#1e3a5f]">선샤인시티 (복합 쇼핑몰)</h4>
@@ -213,7 +274,7 @@
                   <h4 class="font-bold text-[#1e3a5f] text-[13px]">세이부백화점 이케부쿠로 본점</h4>
                   <a href="https://www.google.com/maps/search/?api=1&query=Seibu+Ikebukuro+Main+Store" target="_blank" class="text-[10px] bg-blue-50 text-[#1e3a5f] px-2 py-0.5 rounded-lg border border-blue-100 font-semibold shrink-0 ml-2">📍 지도</a>
                 </div>
-                <p class="text-xs text-stone-600 mt-1">역 직결 대형 백화점. 리뉴얼·공사 영향으로 층별 운영 현황을 미리 확인하세요.</p>
+                <p class="text-xs text-stone-600 mt-1">역 직결 대형 백화점. 1월 3일 신년 영업시간과 리뉴얼·공사 영향으로 층별 운영 현황을 미리 확인하세요.</p>
               </div>
               <div class="bg-stone-50 p-3 rounded-2xl border border-stone-200">
                 <div class="flex justify-between items-start">
@@ -227,14 +288,14 @@
                   <h4 class="font-bold text-[#1e3a5f] text-[13px]">이케부쿠로 파르코 (PARCO)</h4>
                   <a href="https://www.google.com/maps/search/?api=1&query=Ikebukuro+PARCO" target="_blank" class="text-[10px] bg-blue-50 text-[#1e3a5f] px-2 py-0.5 rounded-lg border border-blue-100 font-semibold shrink-0 ml-2">📍 지도</a>
                 </div>
-                <p class="text-xs text-stone-600 mt-1">패션·잡화 및 캐릭터/굿즈 계열 매장을 함께 둘러보기 좋은 쇼핑몰입니다.</p>
+                <p class="text-xs text-stone-600 mt-1">패션·잡화 및 캐릭터/굿즈 계열 매장을 함께 둘러보기 좋은 쇼핑몰입니다. 치이카와랜드는 B2에 있어요.</p>
               </div>
               <div class="bg-stone-50 p-3 rounded-2xl border border-stone-200">
                 <div class="flex justify-between items-start">
                   <h4 class="font-bold text-[#1e3a5f] text-[13px]">루미네 이케부쿠로 (LUMINE)</h4>
                   <a href="https://www.google.com/maps/search/?api=1&query=LUMINE+Ikebukuro" target="_blank" class="text-[10px] bg-blue-50 text-[#1e3a5f] px-2 py-0.5 rounded-lg border border-blue-100 font-semibold shrink-0 ml-2">📍 지도</a>
                 </div>
-                <p class="text-xs text-stone-600 mt-1">역세권 패션·라이프스타일 쇼핑몰로 짧은 체류 시간에 들르기 편합니다.</p>
+                <p class="text-xs text-stone-600 mt-1">역세권 패션·라이프스타일 쇼핑몰. 1월 3일 신년 영업시간을 확인하세요. 딸 옷 쇼핑에 좋아요.</p>
               </div>
             </div>
           </div>
@@ -252,8 +313,24 @@
         <div class="w-full bg-stone-200 h-2.5 rounded-full overflow-hidden mb-1">
           <div id="progressBar" class="bg-[#e07a5f] h-full transition-all duration-300" style="width: 0%"></div>
         </div>
-        <p id="progressText" class="text-right text-xs font-bold text-[#e07a5f] mb-4">0 / 13 완료</p>
+        <p id="progressText" class="text-right text-xs font-bold text-[#e07a5f] mb-4">0 / 9 완료</p>
         <div id="checklistContainer" class="space-y-2.5"></div>
+      </div>
+    </div>
+
+    <!-- 모달: 남편 체크리스트 -->
+    <div id="husbandModal" class="hidden fixed inset-0 z-40 bg-black/50 flex items-end justify-center">
+      <div class="bg-white w-full max-w-[480px] rounded-t-3xl p-5 max-h-[85vh] overflow-y-auto">
+        <div class="flex justify-between items-center mb-3">
+          <h2 class="text-lg font-bold text-[#1e3a5f]">🧭 남편 실행 체크리스트</h2>
+          <button onclick="closeAllModals()" class="text-stone-400 text-2xl leading-none">&times;</button>
+        </div>
+        <p class="text-xs text-stone-500 mb-3">계획 실행 담당용. 시간순으로 하나씩 체크하면서 가족을 이끌어 주세요.</p>
+        <div class="w-full bg-stone-200 h-2.5 rounded-full overflow-hidden mb-1">
+          <div id="husbandProgressBar" class="bg-[#1e3a5f] h-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <p id="husbandProgressText" class="text-right text-xs font-bold text-[#1e3a5f] mb-4">0 / 17 완료</p>
+        <div id="husbandChecklistContainer" class="space-y-2.5"></div>
       </div>
     </div>
 
@@ -263,64 +340,67 @@
     const scheduleData = {
       1: {
         title: "Day 1 · 12월 31일(목)",
-        sub: "도쿄 도착 · 신주쿠 친구 만남 · 루미나리에 & 슈퍼",
+        sub: "도쿄 도착 · 신주쿠 점심 · 숙소 휴식 & 슈퍼",
         items: [
           { time: "04:00", title: "기상 및 출발 준비", desc: "여권·지갑·짐 최종 확인", map: "" },
           { time: "05:00", title: "집 앞 콜벤 탑승", desc: "인천공항 제2여객터미널(T2)로 이동", map: "Incheon International Airport Terminal 2" },
-          { time: "공항 도착 후", title: "면세품 찾기 & 라운지 식사", desc: "수속 후 면세품 수령 및 라운지에서 아침 식사", map: "Incheon International Airport Terminal 2" },
+          { time: "공항 도착 후", title: "면세품 찾기 & 라운지 식사", desc: "<b>진에어 체크인 카운터 J21~J40</b> (기존 E21~E40 아님) · 온라인 체크인 후 셀프 백드롭은 <b>L1~L15</b><br>수속 후 면세품 수령 및 라운지에서 아침 식사", map: "Incheon International Airport Terminal 2" },
           { time: "08:05", title: "인천공항 T2 출발", desc: "진에어 LJ235 탑승", map: "Incheon International Airport Terminal 2" },
           { time: "10:45", title: "나리타공항 T1 도착", desc: "입국 수속 및 수하물 수령", map: "Narita Airport Terminal 1" },
           { time: "11:30~12:30", title: "스카이라이너 탑승", desc: "나리타 T1 → 닛포리역 이동", map: "Nippori Station" },
-          { time: "이후", title: "JR 야마노테선 이동", desc: "닛포리역 → 오츠카역 (숙소 짐 보관 확인)", map: "Otsuka Station" },
-          { time: "14:30", title: "친구와 만남 (신주쿠)", desc: "하나노마이 신주쿠 니시구치점", map: "Hananomai Shinjuku Nishiguchi" },
-          { time: "16:00 이후", title: "숙소 체크인", desc: "Neighbors Hotel Tokyo Otsuka", map: "Neighbors Hotel Tokyo Otsuka" },
-          { time: "저녁", title: "자유시간 및 저녁 식사", desc: "오츠카 주변 식사", map: "Otsuka Station South Exit" },
-          { time: "저녁 이후", title: "루미나리에 산책 (도쿄돔시티)", desc: "TOKYO SNOW DOME CITY (17:00~24:00) · 오츠카에서 가까운 겨울 일루미네이션 명소 (12/31 연말 운영·통제 여부 확인)", map: "Tokyo Dome City" },
-          { time: "귀가 전", title: "오츠카역 주변 슈퍼마켓 장보기", desc: "간식·음료·아침거리 구매 (연말 단축 영업 주의)<br>• <b>Shimadaya Ōtsuka</b> (미나미오츠카)<br>• <b>Yoshiya saine</b> (기타오츠카)<br>• <b>Deli °f Otsuka</b> (아트레 비 오츠카 B1)<br>• <b>Seijo Ishii</b> (아트레 비 오츠카 2F)", map: "Shimadaya Otsuka" }
+          { time: "이후", title: "JR 야마노테선 이동", desc: "닛포리역 → 오츠카역", map: "Otsuka Station" },
+          { time: "13:00쯤", title: "숙소에 짐만 맡기기", desc: "체크인 전 짐 보관 가능 (확인 완료). 가볍게 점심으로 출발", map: "Neighbors Hotel Tokyo Otsuka" },
+          { time: "13:45", title: "오츠카 출발 → 신주쿠", desc: "야마노테선으로 신주쿠 이동", map: "Shinjuku Station" },
+          { time: "14:30", title: "하나노마이 점심 (확정)", desc: "하나노마이 신주쿠 니시구치점 · 현지 친구가 예약해 줌", map: "Hananomai Shinjuku Nishiguchi" },
+          { time: "16:30쯤", title: "숙소 복귀 · 체크인 · 1시간 휴식", desc: "새벽 기상한 날이라 여기서 한 번 쉬어 가는 게 핵심", map: "Neighbors Hotel Tokyo Otsuka" },
+          { time: "18:00", title: "오츠카 슈퍼·편의점 장보기 & 가벼운 저녁", desc: "간식·음료·아침거리 구매 (연말 단축 영업 주의)<br>• <b>Shimadaya Ōtsuka</b> (미나미오츠카)<br>• <b>Yoshiya saine</b> (기타오츠카)<br>• <b>Deli °f Otsuka</b> (아트레 비 오츠카 B1)<br>• <b>Seijo Ishii</b> (아트레 비 오츠카 2F)", map: "Shimadaya Otsuka" },
+          { time: "22:00", title: "취침", desc: "다음 날 06:00 기상. 일루미네이션은 3일차 도쿄돔에서 보기로", map: "" }
         ]
       },
       2: {
         title: "Day 2 · 1월 1일(금)",
-        sub: "후지산 일일 투어",
+        sub: "후지산 일일 투어 (점심 포함)",
         items: [
-          { time: "06:00 전후", title: "숙소 출발", desc: "도쿄역 마루노우치 집합 장소로 이동", map: "Tokyo Station Marunouchi" },
-          { time: "07:30", title: "후지산 투어 출발", desc: "일일 투어 시작", map: "Tokyo Station Marunouchi North Exit" },
+          { time: "06:00", title: "기상 · 편의점 아침", desc: "아침 메뉴는 아들이 골라 오면 다들 좋아해요", map: "Otsuka Station" },
+          { time: "06:30", title: "숙소 출발 → 도쿄역", desc: "도쿄역 마루노우치 집합 장소로 이동 (30분 여유 목표)", map: "Tokyo Station Marunouchi" },
+          { time: "07:30", title: "후지산 투어 출발", desc: "일일 투어 시작 · 점심 포함", map: "Tokyo Station Marunouchi North Exit" },
           { time: "코스 1 · 30분", title: "오이시 공원 & 가와구치호", desc: "셀프 가이드 · 대자연의 사계절 팔레트, 가와구치호와 후지산 절경 감상", map: "Oishi Park Kawaguchiko" },
           { time: "코스 2 · 15분", title: "가와구치코 자연생활센터", desc: "셀프 가이드 · 2층에서 붉은 도리이와 후지산이 어우러진 뷰 촬영", map: "Kawaguchiko Natural Living Center" },
           { time: "코스 3 · 15분", title: "로손 후지카와구치코 타운 홀", desc: "셀프 가이드 · 후지산을 배경으로 한 유명한 로손 편의점 스냅 촬영", map: "Lawson Fujikawaguchiko Town Hall" },
-          { time: "코스 4 · 30분", title: "점심 식사", desc: "혼잡 및 대기 주의! 점심을 직접 준비하거나 가이드에게 식당 예약 문의 권장", map: "" },
+          { time: "코스 4 · 30분", title: "점심 식사 (투어 포함)", desc: "투어에 점심이 포함돼 있어 따로 준비할 필요 없어요", map: "" },
           { time: "코스 5 · 45분", title: "아라쿠라야마 센겐 공원 & 오층탑", desc: "셀프 가이드 · 신쿠라야마 공원 전망대에서 오층탑과 후지산 대표 뷰 감상", map: "Arakurayama Sengen Park" },
           { time: "코스 6 · 15분", title: "아라쿠라 후지 겐센 신사 & 요바이디", desc: "셀프 가이드 · 705년 창건된 신사 및 주오 타카마가하라 요바이디 도리이", map: "Arakura Fuji Sengen Shrine" },
           { time: "코스 7 · 15분", title: "히카와 시계 가게", desc: "셀프 가이드 · 하늘 계단 마을 거리와 쇼와 복고풍 감성의 후지산 절경", map: "Hikawa Clock Shop Fujiyoshida" },
           { time: "코스 8 · 1시간", title: "오시노 핫카이 & 신나쇼 강", desc: "셀프 가이드 · 일본 명수 100선, 후지산 눈 녹은 맑은 샘물 연못 탐방", map: "Oshino Hakkai" },
           { time: "코스 9 · 20분", title: "야마나카코무라", desc: "셀프 가이드 · 맑은 야마나카호에서 가까이 보는 후지산과 백조 풍경", map: "Yamanakako Village" },
-          { time: "18:00 전후", title: "도쿄역 복귀 및 저녁 식사 (추천 체인점)", desc: "※ 1월 1일 영업 예상 (단축 영업 주의)<br>• <b>도쿄 라멘 스트리트</b>(역 직결/연중무휴): 히루가오(소금), 오레시키 준(돈코츠), 로쿠린샤(츠케멘), 소라노이로<br>• <b>팝업 라멘</b>(미드타운 야에스, 도보 3분)<br>• <b>규동·덮밥</b>(도보 3~7분): 요시노야, 마츠야, 스키야<br>• <b>우동</b>: 마루가메 제면, 하나마루 우동", map: "Tokyo Ramen Street" },
-          { time: "저녁 이후", title: "숙소 복귀 및 휴식", desc: "JR 야마노테선 타고 오츠카역 이동 (역 앞 체인점/편의점도 대안 가능)", map: "Neighbors Hotel Tokyo Otsuka" }
+          { time: "18:00 전후", title: "도쿄역 해산 · 저녁 플랜 결정", desc: "<b>플랜 A</b> 도쿄역에서 식사 (1월 1일 단축 영업 주의)<br>• <b>도쿄 라멘 스트리트</b>(역 직결/연중무휴): 히루가오(소금), 오레시키 준(돈코츠), 로쿠린샤(츠케멘), 소라노이로<br>• <b>팝업 라멘</b>(미드타운 야에스, 도보 3분)<br>• <b>규동·덮밥</b>(도보 3~7분): 요시노야, 마츠야, 스키야<br>• <b>우동</b>: 마루가메 제면, 하나마루 우동<br><b>플랜 B</b> 복귀가 늦으면 오츠카 편의점·슈퍼로 해결", map: "Tokyo Ramen Street" },
+          { time: "저녁 이후", title: "숙소 복귀 및 휴식", desc: "JR 야마노테선 타고 오츠카역 이동", map: "Neighbors Hotel Tokyo Otsuka" }
         ]
       },
       3: {
         title: "Day 3 · 1월 2일(토)",
-        sub: "고라쿠엔 · 도쿄돔 · 스파 라쿠아 · 재춘이네 저녁",
+        sub: "늦잠 · 스파 라쿠아 · 도쿄돔 쇼핑 · 일루미네이션 · 18:30 재춘이네 저녁",
         items: [
-          { time: "09:00~10:30", title: "고이시카와 고라쿠엔", desc: "일본 전통 정원 여유롭게 산책", map: "Koishikawa Korakuen Garden" },
-          { time: "11:00~12:00", title: "신년 스모 선수 행사", desc: "도쿄돔시티 내 행사 관람 (현장 시간 재확인)", map: "Tokyo Dome City" },
-          { time: "12:00~13:30", title: "점심 & 도쿄돔시티 구경", desc: "하단 '도쿄돔 맛집' 탭 참고 · 쇼핑 및 산책", map: "Tokyo Dome City Attractions" },
-          { time: "13:30~16:30", title: "스파 라쿠아 (앞당긴 일정)", desc: "천연 온천, 노천탕, 휴식 (미성년자 규정 확인)", map: "Spa LaQua Tokyo" },
-          { time: "저녁", title: "재춘이네 만나서 식사 예정", desc: "장소 미정 (추후 확정)", map: "" }
+          { time: "오전", title: "늦잠 · 여유로운 브런치", desc: "전날 새벽 투어의 피로를 푸는 날. 선택: 고라쿠엔 산책 / 스모 선수 행사 (스파 시간과 겹침 주의)", map: "Koishikawa Korakuen Garden" },
+          { time: "10:15쯤", title: "오츠카에서 도쿄돔으로 이동", desc: "이케부쿠로로 쇼핑하러 가지 않고, 오늘은 도쿄돔에서만 보냅니다", map: "Tokyo Dome City" },
+          { time: "11:00~14:00", title: "스파 라쿠아", desc: "천연 온천·노천탕·휴식. 점심은 시설 내 또는 도쿄돔시티에서 (하단 '도쿄돔 맛집' 탭 참고). 딸은 만 18세 이상이라 성인 요금으로 힐링 바데까지 이용 가능", map: "Spa LaQua Tokyo" },
+          { time: "14:30~17:30", title: "도쿄돔시티·라쿠아 쇼핑", desc: "이동 없이 한곳에서 소소하게 쇼핑 (하단 '도쿄돔 맛집' 탭도 참고)<br>• <b>라쿠아 샵</b> 11:00~21:00 (일부 매장 상이)<br>• <b>3COINS+plus · AKOMEYA TOKYO · ABC-MART</b> 등<br>• <b>딸</b>: 예쁜 것·옷 구경 / <b>엄마</b>: 소소한 쇼핑<br>중간에 카페 휴식 30분", map: "LaQua Tokyo Dome City" },
+          { time: "17:00~18:15쯤", title: "도쿄돔시티 일루미네이션 보기", desc: "TOKYO SNOW DOME CITY (17:00~24:00). 쇼핑을 마치고 저녁 식사 전에 구경한 뒤, 18:15쯤 스이도바시 쪽으로 이동", map: "Tokyo Dome City" },
+          { time: "18:30", title: "재춘이네와 저녁 식사 (확정 · 예약 완료)", desc: "<b>完全個室居酒屋 栞 水道橋駅前店</b> (완전개실 이자카야 시오리) · 완전개실<br>JR 스이도바시역 서쪽 출구 도보 1분 · 도쿄돔에서 도보 약 4분<br>지요다구 미사키초 2-22-18 니시야마코교 신스이도바시 빌딩 7층", map: "完全個室居酒屋 栞 水道橋駅前店" }
         ]
       },
       4: {
         title: "Day 4 · 1월 3일(일)",
-        sub: "사쿠라 노면전차 · 와세다대학교 · 선샤인시티 · 귀국",
+        sub: "체크아웃 · 이케부쿠로역 로커 · 가족 미션 쇼핑 · 선샤인시티 · 귀국",
         items: [
-          { time: "08:30~09:00", title: "체크아웃 준비", desc: "짐 정리 및 숙소 짐 보관 처리", map: "Neighbors Hotel Tokyo Otsuka" },
-          { time: "가는 길 탑승", title: "사쿠라 노면전차 승차 (오츠카에키마에)", desc: "숙소에서 오츠카역 앞 정류장 도보 이동 → 도덴 아라카와선 탑승 (연초 배차 확인)", map: "Otsuka-ekimae Station" },
-          { time: "09:00~10:30", title: "와세다대학교 (와세다 정류장 하차)", desc: "겨울 휴업 중 · 외관 사진 위주 · 하차 정류장: Waseda Station", map: "Waseda Station Tokyo Sakura Tram" },
-          { time: "돌아오는 길", title: "사쿠라 노면전차 복귀 (와세다 → 오츠카)", desc: "와세다 정류장에서 <b>오츠카에키마에 방면</b> 탑승 → 오츠카에키마에 하차 후 숙소/집 방면 이동", map: "Neighbors Hotel Tokyo Otsuka" },
-          { time: "11:00~13:30", title: "이케부쿠로 선샤인시티 (도보 이동)", desc: "쇼핑 및 점심 식사 (하단 '이케부쿠로 쇼핑' 탭 참고 · 지도 기준 도보 이동)", map: "Sunshine City Ikebukuro" },
-          { time: "13:30~14:30", title: "이동 및 짐 회수", desc: "오츠카 숙소에서 짐 찾기", map: "Neighbors Hotel Tokyo Otsuka" },
-          { time: "15:00 전후", title: "닛포리역 도착", desc: "스카이라이너 탑승 준비", map: "Nippori Station" },
-          { time: "15:40 전후", title: "스카이라이너 탑승", desc: "닛포리역 → 나리타 T1 (약 16:23 도착)", map: "Narita Airport Terminal 1" },
+          { time: "09:00", title: "체크아웃 · 캐리어 끌고 이케부쿠로로", desc: "호텔은 체크아웃 후 짐 보관이 안 돼요 (호스트 확인). 캐리어 3개만 끌고 바로 이케부쿠로로 이동합니다. 닛카 세션을 넣을 캐리어 하나는 위스키 공간을 비워 두세요. 가장 큰 캐리어는 확장 지퍼를 열지 말고, 앞주머니를 불룩하게 채우지 마세요 — 두께(바퀴·앞주머니·확장 지퍼 포함)가 34cm를 넘으면 로커에 안 들어가요", map: "Ikebukuro Station" },
+          { time: "09:30쯤", title: "이케부쿠로역 코인로커에 짐 보관", desc: "동쪽 출구(북) 파르코 앞 로커룸으로 가세요 — L이 37개로 역에서 가장 많아요. <b>M 700엔 · 가장 큰 L은 보통 900엔, 주말·성수기 최대 1,100엔</b>. L 안쪽 크기는 높이 86×너비 34×깊이 65cm예요. 캐리어 3개를 각각 넣고, 로커 위치와 번호는 사진으로 찍어 두기", map: "Ikebukuro Station" },
+          { time: "10:00~11:00", title: "가족 미션 1차 (이케부쿠로)", desc: "• <b>아들</b>: 애니메이트 이케부쿠로 본점 (1/3 10:00~20:00)<br>• <b>남편</b>: 빅카메라 이케부쿠로에서 <b>닛카 세션(파란 병)</b> 구매 (1/3 10:00~20:00)<br>• <b>딸·엄마</b>: 선샤인시티 쪽으로 먼저 이동해 키디랜드(치이카와 굿즈)·ALTA 등<br>⚠️ 치이카와랜드 이케부쿠로 PARCO점은 1/2~1/5 신년 초매일 LINE 입점 예약제라 예약 없이는 못 들어갈 수 있어요. 대안은 선샤인시티 키디랜드 치이카와 굿즈 (하단 '이케부쿠로 쇼핑' 탭 참고)", map: "Ikebukuro Station" },
+          { time: "11:00~12:00", title: "선샤인시티에서 점심", desc: "식당 오픈 시간에 맞춰 먹으면 줄을 피할 수 있어요 (하단 '이케부쿠로 쇼핑' 탭의 맛집 참고)", map: "Sunshine City Ikebukuro" },
+          { time: "12:00~13:45", title: "선샤인시티 쇼핑 마무리", desc: "포켓몬센터·반다이남코·ALTA 등 가볍게 마무리. 카페 휴식도 여기서", map: "Sunshine City Ikebukuro" },
+          { time: "14:00쯤", title: "로커 짐 회수 · 닛카 세션 포장", desc: "쇼핑은 여기서 종료 (마지노선). 이케부쿠로역 코인로커에서 캐리어를 꺼내 닛카 세션을 위탁 캐리어에 옷으로 감싸 포장", map: "Ikebukuro Station" },
+          { time: "회수 후", title: "닛포리역으로 이동", desc: "오츠카로 돌아가지 않고 이케부쿠로에서 바로 닛포리로 이동해 스카이라이너 탑승 준비", map: "Nippori Station" },
+          { time: "15:40", title: "스카이라이너 탑승", desc: "닛포리역 → 나리타 T1 (약 16:23 도착)", map: "Narita Airport Terminal 1" },
           { time: "18:55", title: "나리타공항 T1 출발", desc: "진에어 LJ264 (인천 21:40 도착)", map: "Narita Airport Terminal 1" }
         ]
       }
@@ -328,18 +408,34 @@
 
     const checklistItems = [
       "스카이라이너 왕복 바우처 및 이용 방법 확인",
-      "후지산 투어 예약 확인 및 점심 준비 여부 결정",
-      "스파 라쿠아 1월 2일 요금 및 미성년자 이용 규정 확인",
-      "1월 3일 숙소 체크아웃 후 짐 보관 방법 확인",
-      "와세다대학교 신년 캠퍼스 출입 가능 여부 확인",
-      "이케부쿠로 쇼핑몰 신년 영업시간 확인",
-      "신주쿠 친구 만남 & 1/2 재춘이네 저녁 장소 확인",
-      "클룩 바우처 출력",
+      "후지산 투어 바우처 출력 (클룩)",
+      "1월 3일 이케부쿠로 쇼핑몰 신년 영업시간 확인 (치이카와랜드 LINE 예약 여부 포함)",
+      "1월 2일 18:30 재춘이네 저녁 예약 확인 (完全個室居酒屋 栞 水道橋駅前店 · 완전개실)",
       "여행자 보험 가입",
       "로밍 가입 (eSIM / 유심 등)",
       "환전하기 (엔화 현금)",
       "카드 준비 (스이카카드 사기, 이코카카드 챙기기)",
       "옷 싸기 (속옷 3, 양말 3, 바지 2, 긴팔 2, 옷걸이 5, 편한옷 1, 화장품)"
+    ];
+
+    const husbandChecklistItems = [
+      "출발 전날: 여권 4개 · 바우처 챙기기",
+      "12/31 04:00 가족 기상 · 05:00 콜벤 탑승 · 인천공항 T2 진에어 체크인 카운터 J21~J40으로 가기 (기존 E21~E40 아님) · 온라인 체크인 후 셀프 백드롭 L1~L15",
+      "12/31 11:30 스카이라이너 탑승 · 닛포리 환승 챙기기",
+      "12/31 13:00쯤 숙소에 짐 맡기기",
+      "12/31 13:45 신주쿠 이동 · 14:30 하나노마이 점심",
+      "12/31 저녁 장보기 · 22:00 취침 유도",
+      "1/1 06:00 가족 기상 · 06:30 숙소 출발",
+      "1/1 07:00 도쿄역 투어 집합 확인",
+      "1/1 18:00 해산 후 저녁 플랜 A(도쿄역)/B(오츠카) 결정",
+      "1/2 11:00 스파 라쿠아 입장",
+      "1/2 14:30 도쿄돔시티·라쿠아 쇼핑 · 17:00~18:15쯤 일루미네이션 보기 · 18:15쯤 스이도바시로 이동",
+      "1/2 18:30까지 完全個室居酒屋 栞 水道橋駅前店 도착 (재춘이네 저녁 · 완전개실) · 식사 후 숙소 복귀",
+      "1/3 09:00 체크아웃 · 캐리어 3개 끌고 이케부쿠로역 동쪽 출구(북) 파르코 앞 로커룸(L 37개)에 보관 (M 700엔 · L 보통 900엔/주말·성수기 최대 1,100엔 · 가장 큰 캐리어 확장 지퍼 열지 않기·앞주머니 불룩하게 채우지 않기, 두께 34cm 초과 시 안 들어감 · 로커 위치 사진 찍기)",
+      "1/3 10:00 빅카메라에서 닛카 세션 구매 · 가족 미션 집합 시간 정하기",
+      "1/3 14:00쯤 로커에서 짐 회수 · 닛카 세션 위탁 캐리어에 옷으로 감싸 포장 (쇼핑 종료)",
+      "1/3 이케부쿠로에서 야마노테선으로 바로 닛포리 이동 · 15:40 스카이라이너 탑승",
+      "나리타에서 위스키 든 캐리어 위탁하기"
     ];
 
     let weatherLoaded = false;
@@ -407,6 +503,53 @@
       }
     }
 
+
+    const itemMeta = {
+      "기상 및 출발 준비": ["", ""],
+      "집 앞 콜벤 탑승": ["", "집 앞 → 인천공항 T2 (원래 계획대로 콜벤)"],
+      "면세품 찾기 & 라운지 식사": ["rest", "인천공항 T2 진에어 체크인 카운터 J21~J40 · 온라인 체크인 후 셀프 백드롭 L1~L15"],
+      "인천공항 T2 출발": ["fixed", "진에어 LJ235 · 인천 T2 → 나리타 T1"],
+      "나리타공항 T1 도착": ["", "나리타 T1 입국장 → 게이세이선 승강장"],
+      "1:스카이라이너 탑승": ["", "나리타 T1 → 닛포리역 · 게이세이 스카이라이너"],
+      "JR 야마노테선 이동": ["", "닛포리역 → 오츠카역 · JR 야마노테선 (이케부쿠로 방면)"],
+      "숙소에 짐만 맡기기": ["", "오츠카역 남쪽 출구 → 숙소 도보 약 3분"],
+      "오츠카 출발 → 신주쿠": ["", "오츠카역 → 신주쿠역 · JR 야마노테선 (이케부쿠로·신주쿠 방면)"],
+      "하나노마이 점심 (확정)": ["fixed", "신주쿠역 서쪽 출구 → 하나노마이 신주쿠 니시구치점 도보"],
+      "숙소 복귀 · 체크인 · 1시간 휴식": ["rest", "신주쿠역 → 오츠카역 · JR 야마노테선, 역에서 숙소 도보 약 3분"],
+      "오츠카 슈퍼·편의점 장보기 & 가벼운 저녁": ["mission", "숙소 ↔ 오츠카역 주변 도보 · 멀리 나가지 않기"],
+      "취침": ["rest", "숙소"],
+      "기상 · 편의점 아침": ["mission", "숙소 근처 편의점 도보"],
+      "숙소 출발 → 도쿄역": ["", "오츠카역 → 도쿄역 · JR 야마노테선 (우에노·도쿄 방면)"],
+      "후지산 투어 출발": ["fixed", "도쿄역 마루노우치 집합 → 투어 버스 (점심 포함)"],
+      "오이시 공원 & 가와구치호": ["", "투어 버스 이동"],
+      "가와구치코 자연생활센터": ["", "투어 버스 이동"],
+      "로손 후지카와구치코 타운 홀": ["mission", "투어 버스 이동 · 편의점 스냅"],
+      "점심 식사 (투어 포함)": ["fixed", "투어 코스 안에서 식사"],
+      "아라쿠라야마 센겐 공원 & 오층탑": ["", "투어 버스 이동"],
+      "아라쿠라 후지 겐센 신사 & 요바이디": ["", "투어 버스 이동"],
+      "히카와 시계 가게": ["", "투어 버스 이동"],
+      "오시노 핫카이 & 신나쇼 강": ["", "투어 버스 이동"],
+      "야마나카코무라": ["", "투어 버스 이동"],
+      "도쿄역 해산 · 저녁 플랜 결정": ["open", "플랜 A는 도쿄역 안·주변 도보 / 플랜 B는 도쿄역 → 오츠카역 JR 야마노테선"],
+      "숙소 복귀 및 휴식": ["rest", "도쿄역 → 오츠카역 · JR 야마노테선, 역에서 숙소 도보 약 3분"],
+      "늦잠 · 여유로운 브런치": ["rest", "선택 시: 오츠카역 → 이케부쿠로역 JR 야마노테선 환승 → 고라쿠엔역 도쿄메트로 마루노우치선"],
+      "오츠카에서 도쿄돔으로 이동": ["", "오츠카역 → 이케부쿠로역 JR 야마노테선 한 정거장, 이케부쿠로 환승 → 고라쿠엔역 도쿄메트로 마루노우치선, 도보로 도쿄돔시티"],
+      "스파 라쿠아": ["rest", "도쿄돔시티 안에서 도보 이동"],
+      "도쿄돔시티·라쿠아 쇼핑": ["mission", "도쿄돔시티·라쿠아 안에서 도보 이동 · 다른 동네로 이동 없음"],
+      "도쿄돔시티 일루미네이션 보기": ["", "도쿄돔시티 안에서 도보 이동 · 18:15쯤 完全個室居酒屋 栞 水道橋駅前店으로 이동"],
+      "재춘이네와 저녁 식사 (확정 · 예약 완료)": ["fixed", "도쿄돔에서 도보 약 4분 · JR 스이도바시역 서쪽 출구 도보 1분"],
+      "체크아웃 · 캐리어 끌고 이케부쿠로로": ["", "숙소 → 오츠카역 도보 약 3분, 오츠카역 → 이케부쿠로역 JR 야마노테선 한 정거장"],
+      "이케부쿠로역 코인로커에 짐 보관": ["", "동쪽 출구(북) 파르코 앞 로커룸으로 이동 · L 37개로 역에서 가장 많음"],
+      "가족 미션 1차 (이케부쿠로)": ["mission", "이케부쿠로역 주변은 도보 이동 · 딸·엄마는 선샤인시티 방면 도보 약 8분"],
+      "선샤인시티에서 점심": ["", "이케부쿠로역 동쪽 출구 → 선샤인시티 도보 약 8분 (또는 히가시이케부쿠로역 유라쿠초선)"],
+      "선샤인시티 쇼핑 마무리": ["mission", "선샤인시티 안에서 도보 이동"],
+      "로커 짐 회수 · 닛카 세션 포장": ["", "선샤인시티 → 이케부쿠로역 도보 약 8분, 역 코인로커에서 캐리어 회수"],
+      "닛포리역으로 이동": ["", "이케부쿠로역 → 닛포리역 · JR 야마노테선 (우에노 방면) · 오츠카로 돌아가지 않기"],
+      "4:스카이라이너 탑승": ["fixed", "닛포리역 → 나리타 T1 · 게이세이 스카이라이너"],
+      "나리타공항 T1 출발": ["fixed", "진에어 LJ264 · 나리타 T1 → 인천 T2"]
+    };
+    const badgeLabel = {fixed:"확정", open:"열어둠", rest:"휴식", mission:"가족 미션", option:"선택"};
+
     function switchDay(day) {
       document.querySelectorAll('.day-tab').forEach(btn => {
         btn.className = "day-tab flex-1 py-2 px-3 rounded-xl text-xs font-medium bg-white/10 text-blue-100 whitespace-nowrap transition";
@@ -418,22 +561,30 @@
 
       const data = scheduleData[day] || scheduleData[1];
       let html = `
-        <div class="mb-4">
+        <div class="mb-4 bg-white rounded-3xl border border-stone-100 shadow-sm p-4">
           <h2 class="text-lg font-bold text-[#1e3a5f]">${data.title}</h2>
           <p class="text-xs text-stone-500 mt-0.5">${data.sub}</p>
+          <p class="text-[11px] text-stone-500 mt-2">배지: <b class="text-[#1e3a5f]">확정</b>은 고정, <b class="text-orange-700">열어둠</b>은 당일 결정, <b class="text-emerald-700">휴식</b>은 줄이지 않기</p>
         </div>
         <div class="space-y-3 border-l-2 border-[#e07a5f]/30 pl-4 ml-1">
       `;
       data.items.forEach(item => {
+        const meta = itemMeta[day + ":" + item.title] || itemMeta[item.title] || ["", ""];
+        const badge = meta[0] ? `<span class="badge badge-${meta[0]}">${badgeLabel[meta[0]]}</span>` : '';
+        const move = meta[1] ? `<p class="move"><span aria-hidden="true">🚆</span><span>${meta[1]}</span></p>` : '';
         const mapBtn = item.map
-          ? `<a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(item.map)}" target="_blank" class="inline-flex items-center gap-1 mt-2 text-[11px] font-semibold text-[#1e3a5f] bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-100">📍 길찾기</a>`
+          ? `<a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(item.map)}&travelmode=transit" target="_blank" class="inline-flex items-center gap-1 mt-2 text-[11px] font-semibold text-[#1e3a5f] bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-100">📍 대중교통 길찾기</a>`
           : '';
         html += `
-          <div class="relative bg-white p-3.5 rounded-2xl shadow-sm border border-stone-100">
-            <span class="absolute -left-[22px] top-4 w-3 h-3 rounded-full bg-[#e07a5f] border-2 border-[#faf8f5]"></span>
-            <p class="text-xs font-bold text-[#e07a5f]">${item.time}</p>
-            <h3 class="text-sm font-bold text-stone-800 mt-0.5">${item.title}</h3>
+          <div class="relative bg-white p-3.5 rounded-2xl shadow-sm border border-stone-100 ${meta[0]==='rest' ? 'rest-card' : ''}">
+            <span class="absolute -left-[22px] top-4 w-3 h-3 rounded-full ${meta[0]==='fixed' ? 'bg-[#1e3a5f]' : meta[0]==='rest' ? 'bg-emerald-500' : 'bg-[#e07a5f]'} border-2 border-[#faf8f5]"></span>
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs font-bold text-[#e07a5f]">${item.time}</p>
+              ${badge}
+            </div>
+            <h3 class="text-sm font-bold text-stone-800 mt-1">${item.title}</h3>
             <p class="text-xs text-stone-600 mt-0.5 leading-relaxed">${item.desc}</p>
+            ${move}
             ${mapBtn}
           </div>
         `;
@@ -470,17 +621,56 @@
       renderChecklist();
     }
 
+    function renderHusbandChecklist() {
+      const saved = JSON.parse(localStorage.getItem('tokyoHusbandChecklist2026') || '{}');
+      const container = document.getElementById('husbandChecklistContainer');
+      container.innerHTML = '';
+      let done = 0;
+      husbandChecklistItems.forEach((text, i) => {
+        const isChecked = !!saved[i];
+        if (isChecked) done++;
+        container.innerHTML += `
+          <label class="flex items-start gap-3 p-3 bg-stone-50 rounded-xl border border-stone-200 cursor-pointer">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleHusbandCheck(${i})" class="mt-0.5 w-4 h-4 accent-[#1e3a5f]">
+            <span class="text-xs ${isChecked ? 'line-through text-stone-400' : 'text-stone-700 font-medium'}">${text}</span>
+          </label>
+        `;
+      });
+      const pct = Math.round((done / husbandChecklistItems.length) * 100);
+      document.getElementById('husbandProgressBar').style.width = `${pct}%`;
+      document.getElementById('husbandProgressText').textContent = `${done} / ${husbandChecklistItems.length} 완료`;
+    }
+
+    function toggleHusbandCheck(idx) {
+      const saved = JSON.parse(localStorage.getItem('tokyoHusbandChecklist2026') || '{}');
+      saved[idx] = !saved[idx];
+      localStorage.setItem('tokyoHusbandChecklist2026', JSON.stringify(saved));
+      renderHusbandChecklist();
+    }
+
     function openModal(id) {
       closeAllModals();
       document.getElementById(id).classList.remove('hidden');
     }
     function closeAllModals() {
-      ['infoModal', 'foodModal', 'ikebukuroModal', 'checklistModal'].forEach(id => {
+      ['infoModal', 'foodModal', 'ikebukuroModal', 'checklistModal', 'husbandModal'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
       });
     }
     function copyText(txt) {
-      navigator.clipboard.writeText(txt).then(() => alert('숙소 영문 주소가 복사되었습니다!'));
+      const toast = document.getElementById('copyToast');
+      const show = (msg) => {
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt)
+          .then(() => show('숙소 영문 주소가 복사되었습니다!'))
+          .catch(() => show('복사가 안 되면 주소를 길게 눌러 복사해 주세요.'));
+      } else {
+        show('복사가 안 되면 주소를 길게 눌러 복사해 주세요.');
+      }
     }
 
     try {
@@ -492,6 +682,7 @@
       switchDay(1);
     }
     renderChecklist();
+    renderHusbandChecklist();
   </script>
 </body>
 </html>
